@@ -21,7 +21,7 @@ export default defineConfig({
     ],
   },
   server: { port: 5173 },
-  build: { target: 'es2022', sourcemap: true, chunkSizeWarningLimit: 1500 },
+  build: { target: 'es2022', sourcemap: 'hidden', chunkSizeWarningLimit: 1500 },
   test: {
     include: ['test/**/*.test.ts', 'test/**/*.test.tsx'],
     environment: 'node',

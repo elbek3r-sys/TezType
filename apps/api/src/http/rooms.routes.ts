@@ -80,8 +80,9 @@ export function roomRoutes(app: FastifyInstance, ctx: AppContext): void {
     throw new HttpError(500, 'internal', 'Kod yaratib boʻlmadi.');
   });
 
-  app.post('/rooms/join', async (req) => {
+  app.post('/rooms/join', async (req, reply) => {
     const u = await requireUser(ctx, req);
+    await rateLimit(ctx, ctx.rules.roomJoin, u.id, reply);
     const b = parse(JoinRoom, req.body);
     let r;
     if (b.code) {

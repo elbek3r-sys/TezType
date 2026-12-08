@@ -7,6 +7,13 @@ import { randomBytes } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { hashPassword, verifyPassword } from '../auth/password.js';
+
+/**
+ * Mavjud bo‘lmagan login uchun ham scrypt hisoblanadi — javob vaqtidan hisob borligini
+ * bilib bo‘lmasin (foydalanuvchi sanash hujumi).
+ */
+let dummyHash: Promise<string> | null = null;
+const getDummyHash = () => (dummyHash ??= hashPassword('teztype-dummy-password'));
 import type { AppContext } from '../context.js';
 import { tx } from '../db/pool.js';
 import { generateKidNickname, nicknameProblem } from '../domain/nickname.js';
@@ -109,8 +116,10 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext): void {
   app.post('/auth/login', async (req, reply) => {
     await rateLimit(ctx, ctx.rules.auth, req.ip, reply);
     const b = parse(LoginBody, req.body);
+    await rateLimit(ctx, ctx.rules.loginAccount, b.login.trim().toLowerCase(), reply);
     const user = await findUserByLogin(ctx.db, b.login);
-    if (!user || !(await verifyPassword(b.password, user.password_hash))) throw new HttpError(401, 'bad_credentials', 'Login yoki parol notoʻgʻri.');
+    const ok = await verifyPassword(b.password, user?.password_hash ?? (await getDummyHash()));
+    if (!user || !ok) throw new HttpError(401, 'bad_credentials', 'Login yoki parol notoʻgʻri.');
     if (user.status === 'pending_parent') throw new HttpError(403, 'parent_approval_pending', 'Ota-ona tasdigʻi kutilmoqda.');
     if (user.status === 'suspended') throw new HttpError(403, 'suspended', 'Hisob toʻxtatilgan.');
     return { user: publicUser(user), token: await ctx.tokens.sign({ sub: user.id, role: user.role, ageGroup: user.age_group }) };

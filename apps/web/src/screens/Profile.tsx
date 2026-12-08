@@ -131,10 +131,13 @@ export function Profile() {
               void connect({ apiUrl: apiUrl.trim(), login: login.trim(), password });
             }}
           >
-            <label className="field">
-              API manzili
-              <input value={apiUrl} placeholder="http://localhost:3000" onChange={(e) => setApiUrl(e.target.value)} />
-            </label>
+            <details className="advanced" open={!apiUrl}>
+              <summary>Server manzili{apiUrl ? `: ${apiUrl}` : ''}</summary>
+              <label className="field">
+                API manzili
+                <input type="url" inputMode="url" value={apiUrl} placeholder="https://api.teztype.uz" onChange={(e) => setApiUrl(e.target.value)} />
+              </label>
+            </details>
             <label className="field">
               Login (taxallus yoki email)
               <input value={login} autoComplete="username" onChange={(e) => setLogin(e.target.value)} />

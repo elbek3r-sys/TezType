@@ -105,6 +105,19 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
     return reply.code(500).send({ error: 'internal', message: 'Server xatosi.' });
   });
 
+  // Xavfsizlik sarlavhalari: API faqat JSON qaytaradi — brauzer uni sahifa sifatida ko‘rsatmasin,
+  // iframe ga joylanmasin, token/shaxsiy javoblar keshlanmasin.
+  http.addHook('onSend', async (_req, reply, payload) => {
+    reply.header('x-content-type-options', 'nosniff');
+    reply.header('x-frame-options', 'DENY');
+    reply.header('referrer-policy', 'no-referrer');
+    reply.header('content-security-policy', "default-src 'none'; frame-ancestors 'none'");
+    reply.header('cross-origin-resource-policy', 'same-site');
+    if (!reply.hasHeader('cache-control')) reply.header('cache-control', 'no-store');
+    if (cfg.isProduction) reply.header('strict-transport-security', 'max-age=31536000; includeSubDomains');
+    return payload;
+  });
+
   // REST metrikalari (marshrut shabloni bo‘yicha — kardinallik past).
   http.addHook('onResponse', async (req, reply) => {
     const route = req.routeOptions.url ?? 'unknown';

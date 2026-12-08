@@ -8,7 +8,7 @@ import type { AppContext } from '../context.js';
 import { tx } from '../db/pool.js';
 import { getUser, isParentOf, publicUser } from '../domain/repo.js';
 import { createUser } from './auth.routes.js';
-import { HttpError, parse, requireUser } from './common.js';
+import { HttpError, parse, requireUser, requireUuid } from './common.js';
 import { userStats } from './me.routes.js';
 
 const Consent = z.object({ token: z.string().min(10).max(100) });
@@ -78,7 +78,7 @@ export function parentRoutes(app: FastifyInstance, ctx: AppContext): void {
 
   app.get<{ Params: { id: string } }>('/parent/children/:id', async (req) => {
     const p = await requireUser(ctx, req, ['parent']);
-    if (!(await isParentOf(ctx.db, p.id, req.params.id))) throw new HttpError(404, 'not_found', 'Bola topilmadi.');
+    if (!(await isParentOf(ctx.db, p.id, requireUuid(req.params.id, 'Bola')))) throw new HttpError(404, 'not_found', 'Bola topilmadi.');
     const recent = await ctx.db.query(
       `SELECT m.id, m.arena, m.started_at, m.ended_at, mp.result, mp.net_wpm, mp.accuracy
          FROM match_players mp JOIN matches m ON m.id = mp.match_id
@@ -97,7 +97,7 @@ export function parentRoutes(app: FastifyInstance, ctx: AppContext): void {
 
   app.patch<{ Params: { id: string } }>('/parent/children/:id', async (req) => {
     const p = await requireUser(ctx, req, ['parent']);
-    if (!(await isParentOf(ctx.db, p.id, req.params.id))) throw new HttpError(404, 'not_found', 'Bola topilmadi.');
+    if (!(await isParentOf(ctx.db, p.id, requireUuid(req.params.id, 'Bola')))) throw new HttpError(404, 'not_found', 'Bola topilmadi.');
     const b = parse(Settings, req.body);
     const r = await ctx.db.query<{ public_arena_allowed: boolean; daily_limit_minutes: number | null }>(
       `UPDATE users SET public_arena_allowed = COALESCE($2, public_arena_allowed),

@@ -13,7 +13,7 @@ import { buildSessionLog, type CalibrationOutcome, type PlayerTypingMetrics, typ
 import type { BattleResult, Mode, PlayerSummary } from '@teztype/core';
 import type { LessonStage } from '@teztype/dictionary';
 import { TezTypeClient, type ClientMessage, type RatingChange, type ServerMessage, type ServerMessageOf } from '@teztype/protocol';
-import { ApiClient, ApiError, ERROR_TEXT, wsUrl, type Fetch, type MeResponse, type RoomInfo } from './controller/api';
+import { ApiClient, ApiError, ERROR_TEXT, apiUrlProblem, wsUrl, type Fetch, type MeResponse, type RoomInfo } from './controller/api';
 import { ArenaMatch } from './controller/arena';
 import { createDrill, drillKey, drillResult, type DrillResult, type DrillState } from './controller/drill';
 import { applyEvents, snapshotOnlineBattle, startOnlineBattle, type OnlineBattle } from './controller/online';
@@ -325,13 +325,17 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
 
       exportProfile: () => {
         const p = get().profile;
-        return p ? serialize(p, deps.now()) : null;
+        // Sessiya tokeni eksport faylga yozilmaydi: fayl ulashilsa hisob egallab olinmasin.
+        return p ? serialize({ ...p, account: null }, deps.now()) : null;
       },
 
       importProfile: (raw) => {
         const r = restore(raw);
         if (!r.ok) return { ok: false, message: r.reason === 'invalid_json' ? 'JSON buzilgan.' : 'Bu TezType profili emas yoki versiyasi mos emas.' };
-        set({ profile: r.profile, restoreWarnings: r.warnings, screen: 'home' });
+        // Begona fayldagi token/server manzili qabul qilinmaydi — qayta kirish kerak.
+        const keepUrl = get().profile?.settings.apiUrl || deps.defaultApiUrl || '';
+        get().disconnect();
+        set({ profile: { ...r.profile, account: null, settings: { ...r.profile.settings, apiUrl: keepUrl } }, restoreWarnings: r.warnings, screen: 'home' });
         return { ok: true, message: r.warnings.length ? `Profil tiklandi (${r.warnings.length} ta ogohlantirish).` : 'Profil tiklandi.' };
       },
 
@@ -440,6 +444,8 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       closeSummary: () => set({ battleSummary: null, local: null, onlineBattle: null, screen: 'arena' }),
 
       connect: async ({ apiUrl, login, password }) => {
+        const bad = apiUrlProblem(apiUrl);
+        if (bad) return set((s) => ({ online: { ...s.online, status: 'error', message: bad } }));
         set((s) => ({ online: { ...s.online, status: 'connecting', message: null } }));
         try {
           const r = await new ApiClient(apiUrl, null, deps.fetch).login(login, password);
@@ -453,6 +459,8 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       registerAndConnect: async ({ apiUrl, nickname, password, parentEmail }) => {
         const p = get().profile;
         if (!p) return;
+        const bad = apiUrlProblem(apiUrl);
+        if (bad) return set((s) => ({ online: { ...s.online, status: 'error', message: bad } }));
         set((s) => ({ online: { ...s.online, status: 'connecting', message: null } }));
         try {
           const r = await new ApiClient(apiUrl, null, deps.fetch).register({ password, ageGroup: p.shell, ...(p.shell === 'kids' ? { parentEmail: parentEmail ?? '' } : { nickname: nickname ?? p.nickname }) });

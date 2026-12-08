@@ -40,6 +40,14 @@ export async function requireUser(ctx: AppContext, req: FastifyRequest, roles?: 
   return user;
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** URL dagi id UUID bo‘lmasa — 404 (PostgreSQL 22P02 xatosi 500 bo‘lib logni to‘ldirmasin). */
+export function requireUuid(id: string, what = 'Obyekt'): string {
+  if (!UUID_RE.test(id)) throw new HttpError(404, 'not_found', `${what} topilmadi.`);
+  return id;
+}
+
 export async function rateLimit(ctx: AppContext, rule: RateRule, id: string, reply?: FastifyReply): Promise<void> {
   const r = await ctx.rate.hit(rule, id);
   if (!r.allowed) {
