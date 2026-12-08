@@ -33,7 +33,7 @@ import { Gateway } from './ws/gateway.js';
 export interface BuildOptions {
   config?: Partial<AppConfig>;
   clock?: Clock;
-  /** Ishga tushganda migratsiya va seed (standart: true). */
+  /** Ishga tushganda migratsiya va seed (standart: `cfg.migrateOnBoot`, ya’ni `MIGRATE_ON_BOOT`). */
   migrate?: boolean;
   /** Fon sikllari (jang, navbat). Testlarda navbatni qo‘lda aylantirish uchun o‘chiriladi. */
   loops?: { battles?: boolean; matchmaking?: boolean; maintenance?: boolean };
@@ -77,7 +77,7 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
   ctx.mm = new MatchmakingService(ctx);
   const gateway = new Gateway(ctx);
 
-  if (opts.migrate !== false) {
+  if (opts.migrate ?? cfg.migrateOnBoot) {
     await migrate(db);
     await seed(db);
   }
