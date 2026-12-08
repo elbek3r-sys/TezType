@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { BreakOverlay } from './components/BreakOverlay';
 import { SHELLS } from './controller/shells';
 import { Arena } from './screens/Arena';
 import { Battle } from './screens/Battle';
@@ -81,6 +82,7 @@ export function App() {
       <main>
         <Current screen={shown} />
       </main>
+      <BreakOverlay />
       {toast && (
         <div className="toast" role="status" onClick={() => showToast(null)}>
           {toast}

@@ -129,3 +129,9 @@ kbd { border: 1px solid #d0d5dd; border-radius: 6px; padding: 0.1rem 0.45rem; ba
   .key--space { width: 180px; }
   .shells { grid-template-columns: 1fr; }
 }
+
+/* FX-10: tanaffus eslatmasi */
+.break-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(10, 30, 40, 0.82); }
+.break-card { max-width: 28rem; margin: 1rem; padding: 1.6rem; border-radius: 16px; background: #fff; color: #123; text-align: center; }
+.break-card h2 { margin-top: 0; }
+.break-timer { font-size: 2.4rem; font-weight: 700; margin: 0.6rem 0 0; }
