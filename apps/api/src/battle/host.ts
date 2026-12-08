@@ -16,7 +16,7 @@ import {
 import { BotPlayer, type BotSnapshot } from '@teztype/bot-ai';
 import type { ArenaKind, BattleView, ClientMessage, InputRejectReason, OpponentInfo, ServerMessage } from '@teztype/protocol';
 import { EMOTES } from '@teztype/protocol';
-import { DEFAULT_ANTICHEAT, emptyLog, hasPasteBurst, keysInLastSecond, liveReasons, type CheatReason, type KeystrokeLog } from '../anticheat/analyzer.js';
+import { DEFAULT_ANTICHEAT, emptyLog, hasPasteBurst, isAutoRepeat, keysInLastSecond, liveReasons, type CheatReason, type KeystrokeLog, type RepeatRun } from '../anticheat/analyzer.js';
 import { mapKeyTimes } from './timing.js';
 
 export interface BattleSide {
@@ -90,6 +90,8 @@ export class BattleHost {
   events: TypingEvent[] = [];
   logs: Record<string, KeystrokeLog> = {};
   lastMs: Record<string, number> = {};
+  /** AC-F2: bir xil tugma ketma-ketligi (vaqtinchalik, snapshotga yozilmaydi). */
+  private repeatRun: Record<string, RepeatRun> = {};
   pings: Record<string, number[]> = {};
   /** Ulanmagan odam o‘yinchilar (playerId). */
   offline = new Set<string>();
@@ -298,6 +300,12 @@ export class BattleHost {
             log.multiCharRejected++;
             rejected++;
             reason = 'multi_char';
+            continue;
+          }
+          // AC-F2: tugmani bosib turish (auto-repeat) — rad, lekin flag emas va tahlilga kirmaydi.
+          if (isAutoRepeat((this.repeatRun[pid] ??= { key: '', t: -Infinity, n: 0 }), k, t)) {
+            rejected++;
+            reason ??= 'auto_repeat';
             continue;
           }
           if (keysInLastSecond(log.times, t) >= DEFAULT_ANTICHEAT.hardMaxKeysPerSecond) {

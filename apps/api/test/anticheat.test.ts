@@ -3,7 +3,7 @@
  * bir tekis ritm va 250+ WPM aniqlanib hisob umumiy hovuzdan chiqariladi, reyting o‘sishi cheklanadi.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { analyzeKeystrokes, emptyLog, peakWindowWpm } from '../src/anticheat/analyzer.js';
+import { analyzeKeystrokes, emptyLog, isAutoRepeat, peakWindowWpm, type RepeatRun } from '../src/anticheat/analyzer.js';
 import { mapKeyTimes } from '../src/battle/timing.js';
 import { api, connect, registerUser, setLifeWords, sleep, startApp, until, type TestApp } from './helpers.js';
 
@@ -54,6 +54,24 @@ describe('analyzer (pure)', () => {
     expect(analyzeKeystrokes({ ...emptyLog(), pasteAttempts: 3 }).reasons).toEqual(['paste_attempts']);
   });
 
+  it('AC-F2: same key ≥5 times at ≤45 ms is auto-repeat; doubled letters and slower repeats are not', () => {
+    const run: RepeatRun = { key: '', t: -Infinity, n: 0 };
+    const held = [0, 33, 66, 99, 132, 165].map((t) => isAutoRepeat(run, 'a', t));
+    expect(held).toEqual([false, false, false, false, true, true]);
+    // boshqa tugma ketma-ketlikni uzadi
+    expect(isAutoRepeat(run, 'b', 200)).toBe(false);
+    const slow: RepeatRun = { key: '', t: -Infinity, n: 0 };
+    expect([0, 60, 120, 180, 240, 300].some((t) => isAutoRepeat(slow, 'l', t))).toBe(false);
+  });
+
+  it('AC-F3: short log fallback needs ≥5 s span — a 1.4 s held key (33 ms) is not wpm_250', () => {
+    const v = analyzeKeystrokes({ ...emptyLog(), times: times(Array(42).fill(33)) });
+    expect(v.reasons).not.toContain('wpm_250');
+    // 270 WPM skript (≈ 44 ms) 6 s davomida — hamon flag (AC-F5)
+    const bot = analyzeKeystrokes({ ...emptyLog(), times: times(Array(136).fill(44)) });
+    expect(bot.reasons).toContain('wpm_250');
+  });
+
   it('key-time mapping anchors to server time and limits back-dating to 300 ms', () => {
     // Paket 1000 ms da keldi, mijoz oraliqlari 0/80/160.
     expect(mapKeyTimes({ recvMs: 1000, clientTs: [10, 90, 170], lastMs: 0, stateNowMs: 0 })).toEqual([840, 920, 1000]);
@@ -73,7 +91,7 @@ afterAll(async () => {
 });
 
 describe('anti-cheat over WebSocket', () => {
-  it('blocks paste and multi-char input; scripted uniform 300 WPM typing gets the account flagged and pulled from the public pool', async () => {
+  it('blocks paste and multi-char input; scripted uniform 300 WPM typing in an unrated room soft-flags the account (AC-F6) and pulls it from the public pool', async () => {
     const cheat = await registerUser(t);
     const victim = await registerUser(t);
     await setLifeWords(t, cheat);
@@ -112,7 +130,11 @@ describe('anti-cheat over WebSocket', () => {
     const res = await done;
     expect(res.underReview).toBe(true);
 
-    await until(async () => (await t.app.ctx.db.query('SELECT flagged FROM users WHERE id = $1', [cheat.id])).rows[0].flagged === true);
+    // AC-F6: reytingsiz (Tanishlar) jang — yumshoq flag: review_until ≈ now + 72 soat, users.flagged emas.
+    await until(async () => (await t.app.ctx.db.query('SELECT review_until FROM users WHERE id = $1', [cheat.id])).rows[0].review_until !== null);
+    const u = (await t.app.ctx.db.query('SELECT flagged, review_until FROM users WHERE id = $1', [cheat.id])).rows[0];
+    expect(u.flagged).toBe(false);
+    expect(u.review_until.getTime() - Date.now()).toBeGreaterThan(71 * 3600_000);
     const f = await t.app.ctx.db.query('SELECT reasons, features FROM anticheat_flags WHERE user_id = $1', [cheat.id]);
     expect(f.rows[0].reasons).toEqual(expect.arrayContaining(['multi_char_input', 'synthetic_input']));
     expect(f.rows[0].reasons.some((r: string) => r === 'uniform_rhythm' || r === 'wpm_250')).toBe(true);
@@ -131,7 +153,7 @@ describe('anti-cheat over WebSocket', () => {
     expect(flags.body.flags.some((x: { user_id: string }) => x.user_id === cheat.id)).toBe(true);
     const fid = flags.body.flags.find((x: { user_id: string }) => x.user_id === cheat.id).id;
     expect((await api(t, 'POST', `/admin/flags/${fid}`, { status: 'dismissed' }, victim.token)).status).toBe(200);
-    expect((await t.app.ctx.db.query('SELECT flagged FROM users WHERE id = $1', [cheat.id])).rows[0].flagged).toBe(false);
+    expect((await t.app.ctx.db.query('SELECT flagged, review_until FROM users WHERE id = $1', [cheat.id])).rows[0]).toEqual({ flagged: false, review_until: null });
 
     cc.close();
     cv.close();
@@ -155,6 +177,38 @@ describe('anti-cheat over WebSocket', () => {
     expect(ack.accepted).toBe(30);
     expect(ack.rejected).toBe(2);
     expect((await ca.waitFor('INPUT_REJECTED', undefined, 2000, true)).reason).toBe('rate_limit');
+    ca.close();
+    cb.close();
+  });
+
+  it('AC-F2: holding a key (OS auto-repeat, 33 ms) is rejected as auto_repeat and never reaches the analysis log', async () => {
+    const a = await registerUser(t);
+    const b = await registerUser(t);
+    const words = await setLifeWords(t, a);
+    await setLifeWords(t, b);
+    const room = await api(t, 'POST', '/rooms', { kind: 'friends', name: 'x' }, a.token);
+    await api(t, 'POST', '/rooms/join', { code: room.body.code }, b.token);
+    const ca = await connect(t, a, 1000);
+    const cb = await connect(t, b);
+    const started = ca.waitFor('BATTLE_START');
+    const { body } = await api(t, 'POST', `/rooms/${room.body.id}/battles`, { opponentId: b.id }, a.token);
+    await started;
+    const k = words[0]![0]!;
+    let accepted = 0;
+    let rejected = 0;
+    for (let p = 0; p < 20; p++) {
+      ca.send({ type: 'KEYS', matchId: body.matchId, seq: p + 1, keys: [0, 1, 2].map((j) => ({ k, t: 1000 + (p * 3 + j) * 33 })) });
+      const ack = await ca.waitFor('KEYS_ACK', (m) => m.seq === p + 1, 2000, true);
+      accepted += ack.accepted;
+      rejected += ack.rejected;
+      await sleep(99);
+    }
+    expect(accepted).toBe(4);
+    expect(rejected).toBe(56);
+    expect((await ca.waitFor('INPUT_REJECTED', (m) => m.reason === 'auto_repeat', 2000, true)).reason).toBe('auto_repeat');
+    const host = t.app.ctx.battles.getLocal(body.matchId)!;
+    expect(host.logs[a.id]!.times.length).toBe(4);
+    expect(host.live[a.id] ?? []).toEqual([]);
     ca.close();
     cb.close();
   });

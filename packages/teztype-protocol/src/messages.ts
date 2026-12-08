@@ -102,6 +102,8 @@ export type InputRejectReason =
   | 'paste'
   | 'multi_char'
   | 'rate_limit'
+  /** Tugma bosib turilgan (OS auto-repeat): rad etiladi, flag berilmaydi. */
+  | 'auto_repeat'
   | 'not_in_battle'
   | 'battle_not_started'
   | 'battle_ended'

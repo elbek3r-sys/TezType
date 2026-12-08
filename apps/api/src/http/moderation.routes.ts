@@ -111,7 +111,7 @@ export function moderationRoutes(app: FastifyInstance, ctx: AppContext): void {
       await ctx.db.query(`UPDATE users SET flagged = true, restricted_until = now() + interval '30 days' WHERE id = $1`, [userId]);
     } else {
       await ctx.db.query(
-        `UPDATE users SET flagged = false, flagged_at = NULL WHERE id = $1
+        `UPDATE users SET flagged = false, flagged_at = NULL, review_until = NULL WHERE id = $1
            AND NOT EXISTS (SELECT 1 FROM anticheat_flags WHERE user_id = $1 AND status IN ('open', 'upheld'))`,
         [userId],
       );
