@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { BattleBoard } from '../components/BattleBoard';
 import { Keyboard } from '../components/Keyboard';
+import { LayoutWarning } from '../components/LayoutWarning';
 import { getCurrentTarget, type BattleState } from '@teztype/core';
-import { shouldRecordKey } from '../controller/keys';
+import { isWrongLayoutKey, shouldRecordKey } from '../controller/keys';
 import { battleClock } from '../controller/online';
 import { useApp } from '../store';
 
@@ -48,7 +49,7 @@ export function Battle() {
       }
       if (e.ctrlKey || e.metaKey || e.altKey || [...e.key].length !== 1) return;
       e.preventDefault();
-      if (!shouldRecordKey(e)) return; // sintetik va bosib turilgan (auto-repeat) tugmalar yozilmaydi
+      if (!shouldRecordKey(e) || isWrongLayoutKey(e.key)) return; // sintetik va bosib turilgan (auto-repeat) tugmalar yozilmaydi
       battleKey(e.key, e.timeStamp);
     };
     const onPaste = (e: Event) => {
@@ -103,6 +104,7 @@ export function Battle() {
 
   return (
     <div className="card battle">
+      {!summary && <LayoutWarning />}
       {board}
       {!summary && <Keyboard next={next} kids={profile.shell === 'kids'} visible={profile.settings.showKeyboard} onToggle={setShowKeyboard} />}
       {!summary && (

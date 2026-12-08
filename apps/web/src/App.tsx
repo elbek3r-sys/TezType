@@ -9,12 +9,14 @@ import { Lessons } from './screens/Lessons';
 import { LifeWords } from './screens/LifeWords';
 import { Onboarding } from './screens/Onboarding';
 import { Profile } from './screens/Profile';
+import { SpeedTest } from './screens/SpeedTest';
 import { Stats } from './screens/Stats';
 import { useApp, type Screen } from './store';
 
 const NAV: { screen: Screen; label: string }[] = [
   { screen: 'home', label: 'Bosh sahifa' },
   { screen: 'lessons', label: 'Darslar' },
+  { screen: 'test', label: 'Tezlik testi' },
   { screen: 'arena', label: 'Arena' },
   { screen: 'words', label: 'Jon soʻzlari' },
   { screen: 'stats', label: 'Statistika' },
@@ -31,6 +33,8 @@ function Current({ screen }: { screen: Screen }) {
       return <Lessons />;
     case 'lesson':
       return <Lesson />;
+    case 'test':
+      return <SpeedTest />;
     case 'words':
       return <LifeWords />;
     case 'arena':
@@ -51,7 +55,7 @@ export function App() {
   const toast = useApp((s) => s.toast);
   const showToast = useApp((s) => s.showToast);
   const online = useApp((s) => s.online.status);
-  const inBattle = screen === 'battle' || screen === 'lesson';
+  const inBattle = screen === 'battle' || screen === 'lesson' || screen === 'test';
 
   useEffect(() => {
     if (!toast) return;
