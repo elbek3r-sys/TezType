@@ -6,7 +6,7 @@ import { resolvePool } from '../src/pools.js';
 import { createQueue, enqueue, explainPair, Matchmaker, tickQueue, type QueueState } from '../src/queue.js';
 import { newSkillRecord } from '../src/skill.js';
 import type { PlayerProfile, RecentBattle, SkillRecord } from '../src/types.js';
-import { rec, recMb } from './helpers.js';
+import { recMb } from './helpers.js';
 
 const pro: PlayerProfile = { ageGroup: 'pro' };
 

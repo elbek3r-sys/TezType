@@ -46,7 +46,15 @@ export class ResultService {
     }
     const suspicious = [...verdicts].filter(([, v]) => v.suspicious).map(([pid]) => pid);
 
+    let duplicate = false;
     await tx(ctx.db, async (c) => {
+      // Idempotentlik (19-bosqich, FX-01): jang faqat bir marta yakunlanadi. Qator qulflanadi —
+      // ikki owner / qayta urinish bir vaqtda kelsa ham ikkinchisi 'ended' ni ko‘radi va hech narsa yozmaydi.
+      const cur = await c.query<{ status: string }>(`SELECT status FROM matches WHERE id = $1 FOR UPDATE`, [spec.matchId]);
+      if (cur.rows[0]?.status === 'ended') {
+        duplicate = true;
+        return;
+      }
       // ── reyting ──
       let report: RatedMatchReport | null = null;
       const humans = h.humans();
@@ -58,6 +66,15 @@ export class ResultService {
         report = r.report;
         await saveSkillRecord(c, r.a, season, mbOf(r.a));
         await saveSkillRecord(c, r.b, season, mbOf(r.b));
+        // FX-12: audit yozuvi. PK (match_id, user_id) — ikkinchi yakunlash bo‘lsa butun tranzaksiya qaytadi.
+        for (const rep of r.report.players) {
+          const side = humans.find((s) => s.playerId === rep.playerId)!;
+          await c.query(
+            `INSERT INTO rating_audit (match_id, user_id, season, mb_before, mb_after, rating_before, rating_after, rd_before, rd_after, capped)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+            [spec.matchId, side.userId, season, rep.mbBefore, rep.mbAfter, rep.ratingBefore, rep.ratingAfter, rep.rdBefore, rep.rdAfter, rep.capped],
+          );
+        }
         // Kalibratsiya/reyting o‘zgarishlari — strukturalangan log va metrika (parametrlarni haqiqiy janglar bo‘yicha qayta ko‘rish uchun).
         if (r.report.poor) ctx.metrics.ratingEvents.inc({ kind: 'poor_match' });
         for (const rep of r.report.players) {
@@ -241,6 +258,11 @@ export class ResultService {
         }
       }
     });
+
+    if (duplicate) {
+      ctx.log.warn({ evt: 'battle.finalize.duplicate', matchId: spec.matchId }, 'match already finalized; skipped');
+      return out;
+    }
 
     // Kunlik o‘yin vaqti (ota-ona limiti uchun).
     const day = new Date(ctx.clock.now()).toISOString().slice(0, 10);
