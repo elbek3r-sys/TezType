@@ -147,7 +147,8 @@ describe('3–4. bolalar himoyasi', () => {
     c1.send({ type: 'QUEUE_JOIN', arena: 'public' });
     expect((await c1.waitFor('QUEUE_STATUS')).poolKey).toBe('public|kids');
     await api(t, 'PATCH', `/parent/children/${k1.id}`, { publicArenaAllowed: false }, p1.token);
-    await c1.waitFor('QUEUE_STATUS', (m) => m.status === 'left');
+    // 'left' WS orqali PATCH javobidan oldin kelishi mumkin — jurnaldan ham qidiriladi (poyga).
+    await c1.waitFor('QUEUE_STATUS', (m) => m.status === 'left', 5000, true);
     expect(await t.app.ctx.mm.queueSize()).toBe(0);
 
     // b) Navbatda turganida ruxsat boshqa yo‘l bilan o‘zgardi → juftlik tuzilmaydi, sherigi navbatda qoladi.
