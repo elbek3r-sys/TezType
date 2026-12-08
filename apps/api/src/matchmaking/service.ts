@@ -12,7 +12,7 @@ import { BOT_LEVELS, allowedBotLevels, createBotPlayer, type BotLevel } from '@t
 import { enqueue, leagueOf, mbOf, recommendBotLevel, tickQueue, type QueueEntry, type QueueState } from '@teztype/matchmaking';
 import type { ErrorCode } from '@teztype/protocol';
 import type { AppContext } from '../context.js';
-import { battleWordsFor, getSkillRecord, getUser, isRestricted, seasonOf, type UserRow } from '../domain/repo.js';
+import { battleWordsFor, getSkillRecord, getUser, isRestricted, isUnderReview, seasonOf, type UserRow } from '../domain/repo.js';
 import type { BattleSide } from '../battle/host.js';
 
 const LEADER_TTL_MS = 3000;
@@ -74,8 +74,9 @@ export class MatchmakingService {
    */
   publicArenaBlock(user: UserRow): ErrorCode | null {
     if (user.status !== 'active') return 'unauthorized';
+    if (!this.ctx.flags.get('arena_public')) return 'arena_closed';
     if (isRestricted(user, this.ctx.clock.now())) return 'account_restricted';
-    if (user.age_group === 'kids' && !user.public_arena_allowed) return 'kids_public_locked';
+    if (user.age_group === 'kids' && (!user.public_arena_allowed || !this.ctx.flags.get('arena_public_kids'))) return 'kids_public_locked';
     return null;
   }
 
@@ -85,8 +86,10 @@ export class MatchmakingService {
     const user = await getUser(ctx.db, userId);
     if (!user) throw new GateError('unauthorized', 'Foydalanuvchi topilmadi.');
     await this.assertCanPlay(user);
+    // FX-11: ommaviy arena flag bilan yopilishi mumkin (rollback / hodisa).
+    if (!ctx.flags.get('arena_public')) throw new GateError('arena_closed', 'Ommaviy Arena vaqtincha yopiq. Bot Arena yoki Tanishlar Arenasida oʻynang.');
     if (isRestricted(user, ctx.clock.now())) throw new GateError('account_restricted', 'Hisobingiz vaqtincha cheklangan (shikoyatlar koʻrib chiqilmoqda).');
-    if (user.age_group === 'kids' && !user.public_arena_allowed) {
+    if (user.age_group === 'kids' && (!user.public_arena_allowed || !ctx.flags.get('arena_public_kids'))) {
       ctx.metrics.kidsGate.inc({ code: 'kids_public_locked' });
       ctx.log.info({ evt: 'kids.public_denied', userId, via: 'ws' }, 'kids public arena denied');
       throw new GateError('kids_public_locked', 'Ommaviy Arena 6–12 yosh uchun faqat ota-ona ruxsati bilan ochiladi. Bot Arena yoki Tanishlar Arenasida oʻynang.');
@@ -94,7 +97,7 @@ export class MatchmakingService {
     const record = await getSkillRecord(ctx.db, userId, seasonOf(ctx.clock.now()));
     const r = enqueue(
       { entries: [] },
-      { record, profile: { ageGroup: user.age_group, parentalConsent: user.public_arena_allowed, flagged: user.flagged }, scope: { kind: 'public' }, nowMs: ctx.clock.now() },
+      { record, profile: { ageGroup: user.age_group, parentalConsent: user.public_arena_allowed, flagged: user.flagged || isUnderReview(user, ctx.clock.now()) }, scope: { kind: 'public' }, nowMs: ctx.clock.now() },
     );
     if (r.status === 'bot_only') {
       ctx.metrics.botFallback.inc({ reason: r.offer.reason });
@@ -163,7 +166,7 @@ export class MatchmakingService {
             continue;
           }
           const sides = await Promise.all([this.humanSide(ea.playerId, ea), this.humanSide(eb.playerId, eb)]);
-          await ctx.battles.createMatch({ arena: 'public', sides: sides as [BattleSide, BattleSide], rated: true, poolKey: m.poolKey });
+          await ctx.battles.createMatch({ arena: 'public', sides: sides as [BattleSide, BattleSide], rated: ctx.flags.get('rated'), poolKey: m.poolKey });
           made++;
           const pool = poolKind(m.poolKey);
           ctx.metrics.matchesMade.inc({ pool });

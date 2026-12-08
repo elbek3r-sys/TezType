@@ -102,6 +102,8 @@ export type InputRejectReason =
   | 'paste'
   | 'multi_char'
   | 'rate_limit'
+  /** Tugma bosib turilgan (OS auto-repeat): rad etiladi, flag berilmaydi. */
+  | 'auto_repeat'
   | 'not_in_battle'
   | 'battle_not_started'
   | 'battle_ended'
@@ -113,6 +115,8 @@ export type ErrorCode =
   | 'hello_timeout'
   | 'rate_limited'
   | 'kids_public_locked'
+  /** FX-11: ommaviy arena feature flag bilan yopilgan. */
+  | 'arena_closed'
   | 'account_restricted'
   | 'account_flagged'
   | 'daily_limit_reached'

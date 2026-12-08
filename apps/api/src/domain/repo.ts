@@ -21,6 +21,8 @@ export interface UserRow {
   daily_limit_minutes: number | null;
   flagged: boolean;
   restricted_until: Date | null;
+  /** AC-F4/F6: yumshoq flag — shu vaqtgacha Ommaviy arena yopiq (migratsiya 004). */
+  review_until: Date | null;
   created_at: Date;
 }
 
@@ -40,6 +42,11 @@ export function publicUser(u: UserRow) {
 
 export function isRestricted(u: UserRow, now: number): boolean {
   return u.restricted_until !== null && u.restricted_until.getTime() > now;
+}
+
+/** Yumshoq flag (AC-F4/F6) amalda: Ommaviy arena navbatida `flagged` kabi hisoblanadi. */
+export function isUnderReview(u: Pick<UserRow, 'review_until'>, now: number): boolean {
+  return u.review_until != null && u.review_until.getTime() > now;
 }
 
 /** Joriy mavsum: oy (YYYY-MM). Hujjat 6.1: mavsum ≈ 1 oy. */
