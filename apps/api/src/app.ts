@@ -10,6 +10,7 @@ import { BattleManager } from './battle/manager.js';
 import { ResultService } from './battle/results.js';
 import { systemClock, type Clock } from './clock.js';
 import { loadConfig, type AppConfig } from './config.js';
+import { FeatureFlags } from './flags.js';
 import type { AppContext } from './context.js';
 import { migrate } from './db/migrate.js';
 import { createPool } from './db/pool.js';
@@ -68,6 +69,9 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
   const clock = opts.clock ?? systemClock;
 
   const ctx = { cfg, db, redis, redisSub, keys, clock, log: http.log, metrics: createMetrics({ defaultMetrics: cfg.defaultMetrics }) } as AppContext;
+  ctx.flags = new FeatureFlags(redis, keys, { ...cfg.flagDefaults, registration_kids: cfg.registrationKidsEnabled }, (name, value) =>
+    http.log.warn({ evt: 'flag.changed', flag: name, value }, `feature flag ${name} = ${value ? 1 : 0}`),
+  );
   ctx.bus = new Bus(redis, redisSub, keys);
   ctx.rate = new RateLimiter(redis, keys, clock);
   ctx.rules = rateRules(cfg.rateLimitScale);
@@ -150,6 +154,9 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
   moderationRoutes(http, ctx);
   friendRoutes(http, ctx);
 
+  await ctx.flags.refresh().catch((err) => http.log.warn({ err, evt: 'flag.refresh_failed' }, 'feature flags: using env defaults'));
+  ctx.flags.start();
+
   const maintenance = new Maintenance(ctx);
   if (opts.loops?.battles !== false) {
     // Oldingi ishga tushirishdan qolgan janglar: snapshot bo‘lsa — tiklanadi, bo‘lmasa — bekor qilinadi.
@@ -170,6 +177,7 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
     async close() {
       draining = true;
       maintenance.stop();
+      ctx.flags.stop();
       gateway.closeAll();
       await ctx.mm.stop();
       await ctx.battles.stop();

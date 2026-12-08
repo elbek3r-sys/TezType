@@ -65,7 +65,8 @@ export async function createConsentRequest(ctx: AppContext, childId: string, par
     parentEmail,
     ctx.clock.now() + CONSENT_TTL_MS,
   ]);
-  // Production: bu yerda email yuboriladi (pochta xizmati ulanmagan). Token logga yozilmaydi.
+  // FX-06: pochta xizmati hali ulanmagan — xat YUBORILMAYDI. Mailer qo‘shilganda shu yerda yuboriladi
+  // va `consent_requests.sent_at` yoziladi. Token logga yozilmaydi.
   ctx.log.info({ childId }, 'parent consent requested');
   return token;
 }
@@ -77,6 +78,13 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext): void {
     if (b.ageGroup !== 'pro' && b.role !== 'student') throw new HttpError(400, 'bad_role', 'Oʻqituvchi va ota-ona hisoblari faqat kattalar uchun.');
     if (b.role !== 'student' && !b.email) throw new HttpError(400, 'email_required', 'Oʻqituvchi/ota-ona uchun email kerak.');
     if (b.ageGroup === 'kids') {
+      if (!ctx.flags.get('registration_kids')) {
+        throw new HttpError(
+          403,
+          'kids_registration_closed',
+          '6–12 yosh uchun onlayn roʻyxatdan oʻtish hozircha yopiq. Darslar va Bot Arena hisobsiz ishlaydi. Hisobni ota-onangiz oʻz hisobidan yoki oʻqituvchingiz sinf orqali ochishi mumkin.',
+        );
+      }
       if (!b.parentEmail) throw new HttpError(400, 'parent_email_required', '13 yoshgacha roʻyxatdan oʻtish ota-ona tasdigʻi bilan: ota-ona emailini kiriting.');
       // Bolalardan shaxsiy email va taxallus so‘ralmaydi (hujjat 7.2).
       const user = await createUser(ctx, { password: b.password, ageGroup: 'kids', role: 'student', status: 'pending_parent', parentEmail: b.parentEmail });
@@ -85,7 +93,8 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext): void {
       return {
         user: publicUser(user),
         status: 'pending_parent',
-        message: 'Ota-onangizga tasdiqlash havolasi yuborildi. Tasdiqlangach kirishingiz mumkin.',
+        // FX-06: pochta xizmati yo‘q — «xat yuborildi» deb aldamaymiz.
+        message: 'Soʻrov qabul qilindi. Ota-onangiz tasdiqlashi uchun oʻqituvchingiz yoki administrator bilan bogʻlaning.',
         ...(ctx.cfg.devExposeConsentToken ? { devConsentToken: token } : {}),
       };
     }

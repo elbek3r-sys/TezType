@@ -148,7 +148,7 @@ export function meRoutes(app: FastifyInstance, ctx: AppContext): void {
     const limit = Math.min(100, Math.max(1, Number(req.query.limit ?? 50) || 50));
     const r = await ctx.db.query(
       `SELECT u.nickname, u.age_group, r.mb, r.league, r.rated_games FROM ratings r JOIN users u ON u.id = r.user_id
-        WHERE r.season = $1 AND NOT u.flagged AND r.rated_games > 0 AND ($2::age_group IS NULL OR u.age_group = $2)
+        WHERE r.season = $1 AND NOT u.flagged AND (u.review_until IS NULL OR u.review_until <= now()) AND r.rated_games > 0 AND ($2::age_group IS NULL OR u.age_group = $2)
         ORDER BY r.mb DESC LIMIT $3`,
       [seasonOf(ctx.clock.now()), age, limit],
     );

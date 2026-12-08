@@ -103,6 +103,7 @@ export class ApiClient {
 /** Server xato kodlari uchun o‘zbekcha UI matni. */
 export const ERROR_TEXT: Record<string, string> = {
   kids_public_locked: 'Ommaviy arena ota-ona ruxsati bilan ochiladi.',
+  arena_closed: 'Ommaviy arena vaqtincha yopiq. Bot Arena yoki Tanishlar Arenasida oʻynang.',
   kids_room_locked: 'Bu xonaga kira olmaysiz: bolalar faqat bolalar yoki oʻz ota-onasi bor xonaga kiradi.',
   kids_room_adults_locked: 'Bu xonada bolalar bor — kattalar kira olmaydi.',
   text_not_allowed: 'Matn moderatsiyadan oʻtmadi.',
@@ -113,5 +114,6 @@ export const ERROR_TEXT: Record<string, string> = {
   already_queued: 'Siz allaqachon navbatdasiz.',
   bot_level_not_allowed: 'Bu bot darajasi siz uchun ochiq emas.',
   parent_approval_pending: 'Ota-onangiz hali tasdiqlamagan.',
+  kids_registration_closed: 'Bolalar uchun onlayn roʻyxatdan oʻtish hozircha yopiq. Darslar va Bot Arena hisobsiz ishlaydi; hisobni ota-onangiz yoki oʻqituvchingiz ochishi mumkin.',
   network: 'Server bilan aloqa yoʻq.',
 };

@@ -15,6 +15,7 @@
  * | `battles:active` | SET matchId | — | barcha instanslardagi faol janglar (reaper/tiklash uchun) |
  * | `instance:{id}` | STRING | 15 s (yangilanadi) | instans tirikligi (snapshotdan olishda kim onlayn ekanini aniqlash) |
  * | `maint:lock` | STRING | 10 daqiqa | fon tozalash qulfi |
+ * | `cfg:{flag}` | STRING `1`/`0` | — | feature flag (FX-11, `flags.ts`), env standartini almashtiradi |
  *
  * Pub/Sub kanallari:
  * | `u:{userId}` | serverdan foydalanuvchiga xabar (ServerMessage JSON) — qaysi instansda socket bo‘lsa o‘sha yetkazadi |
@@ -24,6 +25,8 @@ export class RedisKeys {
   constructor(readonly prefix: string) {}
   mmQueue = () => `${this.prefix}mm:queue`;
   mmLeader = () => `${this.prefix}mm:leader`;
+  /** Feature flag (FX-11): `'1'` / `'0'`, yo‘q bo‘lsa env standarti. */
+  cfg = (name: string) => `${this.prefix}cfg:${name}`;
   battle = (id: string) => `${this.prefix}battle:${id}`;
   battleOwner = (id: string) => `${this.prefix}battle:${id}:owner`;
   userBattle = (userId: string) => `${this.prefix}user:${userId}:battle`;

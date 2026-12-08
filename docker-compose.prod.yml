@@ -33,6 +33,8 @@ services:
       METRICS_TOKEN: ${METRICS_TOKEN:?METRICS_TOKEN kerak}
       CORS_ORIGIN: ${CORS_ORIGIN:?CORS_ORIGIN kerak}
       DEV_EXPOSE_CONSENT_TOKEN: "0"
+      # FX-06: pochta xizmati ulanmaguncha bolalar o'zi ro'yxatdan o'ta olmaydi.
+      REGISTRATION_KIDS_ENABLED: "0"
       TRUST_PROXY: ${TRUST_PROXY:-1}
       DEFAULT_METRICS: "1"
     restart: unless-stopped
