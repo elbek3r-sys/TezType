@@ -25,7 +25,7 @@ import { MatchmakingService } from './matchmaking/service.js';
 import { createMetrics } from './obs/metrics.js';
 import { Maintenance } from './db/maintenance.js';
 import { Bus } from './redis/bus.js';
-import { createRedis } from './redis/client.js';
+import { createRedis, watchRedisErrors } from './redis/client.js';
 import { RedisKeys } from './redis/keys.js';
 import { RateLimiter, rateRules } from './redis/rateLimit.js';
 import { Gateway } from './ws/gateway.js';
@@ -68,6 +68,12 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
   const clock = opts.clock ?? systemClock;
 
   const ctx = { cfg, db, redis, redisSub, keys, clock, log: http.log, metrics: createMetrics({ defaultMetrics: cfg.defaultMetrics }) } as AppContext;
+  for (const [r, client] of [[redis, 'main'], [redisSub, 'sub']] as const) {
+    watchRedisErrors(r, client, (err, first) => {
+      ctx.metrics.redisErrors.inc({ client });
+      if (first) http.log.warn({ evt: 'redis.error', client, err: err.message }, 'redis connection error');
+    });
+  }
   ctx.bus = new Bus(redis, redisSub, keys);
   ctx.rate = new RateLimiter(redis, keys, clock);
   ctx.rules = rateRules(cfg.rateLimitScale);
