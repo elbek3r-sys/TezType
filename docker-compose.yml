@@ -35,7 +35,8 @@ services:
       REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET:-local-dev-secret-change-me-32-bytes!!}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
-      DEV_EXPOSE_CONSENT_TOKEN: ${DEV_EXPOSE_CONSENT_TOKEN:-1}
+      # Obraz NODE_ENV=production bilan ishlaydi: 1 bu yerda taqiqlangan (config.ts).
+      DEV_EXPOSE_CONSENT_TOKEN: ${DEV_EXPOSE_CONSENT_TOKEN:-0}
       LOG_LEVEL: info
       PORT: 3000
       # /metrics token (bo'sh bo'lsa faqat dev rejimida ochiq)
