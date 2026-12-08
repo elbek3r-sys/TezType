@@ -66,6 +66,15 @@ export class ResultService {
         report = r.report;
         await saveSkillRecord(c, r.a, season, mbOf(r.a));
         await saveSkillRecord(c, r.b, season, mbOf(r.b));
+        // FX-12: audit yozuvi. PK (match_id, user_id) — ikkinchi yakunlash bo‘lsa butun tranzaksiya qaytadi.
+        for (const rep of r.report.players) {
+          const side = humans.find((s) => s.playerId === rep.playerId)!;
+          await c.query(
+            `INSERT INTO rating_audit (match_id, user_id, season, mb_before, mb_after, rating_before, rating_after, rd_before, rd_after, capped)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+            [spec.matchId, side.userId, season, rep.mbBefore, rep.mbAfter, rep.ratingBefore, rep.ratingAfter, rep.rdBefore, rep.rdAfter, rep.capped],
+          );
+        }
         // Kalibratsiya/reyting o‘zgarishlari — strukturalangan log va metrika (parametrlarni haqiqiy janglar bo‘yicha qayta ko‘rish uchun).
         if (r.report.poor) ctx.metrics.ratingEvents.inc({ kind: 'poor_match' });
         for (const rep of r.report.players) {

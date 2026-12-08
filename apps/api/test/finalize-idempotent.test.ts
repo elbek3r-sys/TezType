@@ -8,7 +8,7 @@ describe('FX-01: parallel finalize is idempotent', () => {
   const clock = new ManualClock(Date.UTC(2026, 11, 8, 10));
   beforeAll(async () => { t = await startApp({ clock }); });
   afterAll(async () => { await t.close(); });
-  it('5x persist() at once writes rating, key_stats and coins once', async () => {
+  it('5x persist() at once writes rating, rating_audit, key_stats and coins once', async () => {
     const orig = t.app.ctx.results.persist.bind(t.app.ctx.results);
     let fan: PromiseSettledResult<unknown>[] = [];
     (t.app.ctx.results as any).persist = async (h: any) => {
@@ -43,6 +43,9 @@ describe('FX-01: parallel finalize is idempotent', () => {
     expect(ratings.map((r: any) => r.rated_games)).toEqual([1, 1]);
     expect(keyStats).toBe(1);
     expect(coins).toBe(10);
+    // FX-12: har o‘yinchiga bitta rating_audit yozuvi.
+    const audit = (await t.app.ctx.db.query('SELECT user_id FROM rating_audit WHERE match_id = $1', [fa.matchId])).rows;
+    expect(audit.length).toBe(2);
     ca.close();
   }, 60_000);
 });

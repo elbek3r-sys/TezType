@@ -258,7 +258,8 @@ describe('6–7. tiklanish va tozalash', () => {
     await until(async () => (await t.app.ctx.db.query('SELECT status FROM matches WHERE id = $1', [matchId])).rows[0].status === 'ended');
     const m = await t.app.ctx.db.query('SELECT end_reason FROM matches WHERE id = $1', [matchId]);
     expect(m.rows[0].end_reason).toBe('double_disconnect');
-    expect(await t.app.ctx.redis.sismember(t.app.ctx.keys.activeBattles(), matchId)).toBe(0);
+    // `status = 'ended'` tranzaksiyada yoziladi, `battles:active` dan o‘chirish undan keyin — poyga bo‘lmasligi uchun kutiladi.
+    await until(async () => (await t.app.ctx.redis.sismember(t.app.ctx.keys.activeBattles(), matchId)) === 0);
   });
 
   it('snapshotsiz «active» jang ishga tushishda bekor qilinadi va faol jang kaliti tozalanadi', async () => {
