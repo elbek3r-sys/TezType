@@ -37,6 +37,8 @@ export interface AppConfig {
   shutdownTimeoutMs: number;
   /** Fon tozalash: typing_events saqlash muddati (kun). 0 — o‘chiq. */
   typingEventsRetentionDays: number;
+  /** Ishga tushishda migratsiya + seed (FX-04). `MIGRATE_ON_BOOT`, standart: dev da 1, production da 0. */
+  migrateOnBoot: boolean;
   isProduction: boolean;
 }
 
@@ -65,6 +67,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, overrides: Part
     metricsToken: env.METRICS_TOKEN ?? '',
     defaultMetrics: env.DEFAULT_METRICS ? env.DEFAULT_METRICS === '1' : isProd,
     shutdownTimeoutMs: Number(env.SHUTDOWN_TIMEOUT_MS ?? 10_000),
+    migrateOnBoot: env.MIGRATE_ON_BOOT ? env.MIGRATE_ON_BOOT === '1' : !isProd,
     typingEventsRetentionDays: Number(env.TYPING_EVENTS_RETENTION_DAYS ?? 30),
     isProduction: isProd,
     ...overrides,

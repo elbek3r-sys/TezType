@@ -12,6 +12,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "migrate": "tsx src/db/migrate-cli.ts",
     "seed": "tsx src/db/seed-cli.ts",
+    "migrate:prod": "node dist/db/migrate-cli.js --seed",
     "test": "vitest run",
     "demo": "tsx scripts/demo-client.ts",
     "maintenance": "tsx src/db/maintenance-cli.ts",
