@@ -113,5 +113,6 @@ export const ERROR_TEXT: Record<string, string> = {
   already_queued: 'Siz allaqachon navbatdasiz.',
   bot_level_not_allowed: 'Bu bot darajasi siz uchun ochiq emas.',
   parent_approval_pending: 'Ota-onangiz hali tasdiqlamagan.',
+  kids_registration_closed: 'Bolalar uchun onlayn roʻyxatdan oʻtish hozircha yopiq. Darslar va Bot Arena hisobsiz ishlaydi; hisobni ota-onangiz yoki oʻqituvchingiz ochishi mumkin.',
   network: 'Server bilan aloqa yoʻq.',
 };
