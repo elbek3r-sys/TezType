@@ -1,0 +1,74 @@
+# TezType CI: strict typecheck, build, barcha paket testlari (PG16 + Redis7 bilan), audit,
+# apps/web vite build (papka bo'lsa), docker image + compose smoke.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      TEST_REDIS_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build (core → dictionary/matchmaking → bot-ai/protocol → api)
+        run: npm run build
+      - name: Typecheck (tsc --strict, barcha workspace'lar)
+        run: npm run typecheck
+      - name: Tests (core, dictionary, matchmaking, bot-ai, protocol, api)
+        run: npm test
+      - name: npm audit (runtime)
+        run: npm audit --omit=dev --audit-level=high
+      - name: apps/web vite build
+        if: ${{ hashFiles('apps/web/package.json') != '' }}
+        run: npm run build -w apps/web
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 20
+    env:
+      METRICS_TOKEN: ci-metrics-token
+      JWT_SECRET: ci-only-secret-0123456789abcdef0123456789
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - name: docker compose up
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Smoke (health, metrics, demo bot battle)
+        run: bash scripts/smoke.sh http://localhost:3000
+      - name: Graceful stop (SIGTERM → drain)
+        run: docker compose stop -t 20 api && docker compose logs api | tail -n 50
+      - if: failure()
+        run: docker compose logs --no-color | tail -n 300
+      - if: always()
+        run: docker compose down -v

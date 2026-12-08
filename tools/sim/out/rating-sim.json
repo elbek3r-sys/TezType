@@ -1,0 +1,2757 @@
+{
+  "generatedAt": "2026-12-07T20:34:12.580Z",
+  "synthetic": true,
+  "seeds": 8,
+  "newAccountTechWinMbGain": {
+    "A v0.1 paket (RD+40, RD≥250, +8)": 8,
+    "B v0.6 hujjati (RD×1.15, RD=350, 25%)": 55.498,
+    "C v1.0 standarti (B + mutlaq +8 chegara)": 8
+  },
+  "battleSigma": 0.1,
+  "outcomeModel": {
+    "win": {
+      "k": 17.25,
+      "c": 0,
+      "e": 1.9762525706953558
+    },
+    "poor": {
+      "k": 6.75,
+      "c": 1.4500000000000002,
+      "e": 1.4212694147151765
+    }
+  },
+  "summary": {
+    "A v0.1 paket (RD+40, RD≥250, +8) — katta hovuz": {
+      "spearmanR10": 0.833,
+      "spearmanR60": 0.982,
+      "rankErrorPct": 4.065,
+      "jumpErrR25": 19.374,
+      "jumpErrR30": 14.841,
+      "jumpErrR40": 9.73,
+      "jumpErrR60": 5.03,
+      "poorPct": 0.5,
+      "jumpPoorPct": 0.225,
+      "upsetPct": 19.963,
+      "botPct": 2.262,
+      "waitS": 1.29,
+      "p90WaitS": 1.902,
+      "recalPer1000": 0.107,
+      "cappedPer1000": 2.551,
+      "afsonaPctV06": 0.568,
+      "yogochPct": 37.437,
+      "afsonaPctCurrent": 0.568
+    },
+    "B v0.6 hujjati (RD×1.15, RD=350, 25%) — katta hovuz": {
+      "spearmanR10": 0.835,
+      "spearmanR60": 0.981,
+      "rankErrorPct": 4.122,
+      "jumpErrR25": 18.987,
+      "jumpErrR30": 14.628,
+      "jumpErrR40": 9.242,
+      "jumpErrR60": 4.82,
+      "poorPct": 0.5,
+      "jumpPoorPct": 0.288,
+      "upsetPct": 20.45,
+      "botPct": 2.55,
+      "waitS": 1.312,
+      "p90WaitS": 1.907,
+      "recalPer1000": 0,
+      "cappedPer1000": 2.507,
+      "afsonaPctV06": 0.974,
+      "yogochPct": 37.159,
+      "afsonaPctCurrent": 0.974
+    },
+    "C v1.0 standarti (B + mutlaq +8 chegara) — katta hovuz": {
+      "spearmanR10": 0.831,
+      "spearmanR60": 0.981,
+      "rankErrorPct": 4.12,
+      "jumpErrR25": 18.227,
+      "jumpErrR30": 13.997,
+      "jumpErrR40": 8.74,
+      "jumpErrR60": 4.339,
+      "poorPct": 0.563,
+      "jumpPoorPct": 0.425,
+      "upsetPct": 20.388,
+      "botPct": 2.5,
+      "waitS": 1.3,
+      "p90WaitS": 1.898,
+      "recalPer1000": 0.119,
+      "cappedPer1000": 2.77,
+      "afsonaPctV06": 0.97,
+      "yogochPct": 37.714,
+      "afsonaPctCurrent": 0.97
+    },
+    "A v0.1 paket (RD+40, RD≥250, +8) — kichik hovuz (tun/yangi start)": {
+      "spearmanR10": 0.825,
+      "spearmanR60": 0.921,
+      "rankErrorPct": 8.764,
+      "jumpErrR25": 18.806,
+      "jumpErrR30": 16.743,
+      "jumpErrR40": 14.192,
+      "jumpErrR60": 9.785,
+      "poorPct": 1.075,
+      "jumpPoorPct": 1.288,
+      "upsetPct": 14.475,
+      "botPct": 15.35,
+      "waitS": 3.863,
+      "p90WaitS": 10.967,
+      "recalPer1000": 0.142,
+      "cappedPer1000": 5.369,
+      "afsonaPctV06": 0,
+      "yogochPct": 42.596,
+      "afsonaPctCurrent": 0
+    },
+    "B v0.6 hujjati (RD×1.15, RD=350, 25%) — kichik hovuz (tun/yangi start)": {
+      "spearmanR10": 0.86,
+      "spearmanR60": 0.935,
+      "rankErrorPct": 8.656,
+      "jumpErrR25": 19.984,
+      "jumpErrR30": 15.885,
+      "jumpErrR40": 12.371,
+      "jumpErrR60": 7.846,
+      "poorPct": 1.05,
+      "jumpPoorPct": 1.588,
+      "upsetPct": 13.675,
+      "botPct": 14.45,
+      "waitS": 3.994,
+      "p90WaitS": 10.589,
+      "recalPer1000": 0,
+      "cappedPer1000": 5.164,
+      "afsonaPctV06": 0,
+      "yogochPct": 43.414,
+      "afsonaPctCurrent": 0
+    },
+    "C v1.0 standarti (B + mutlaq +8 chegara) — kichik hovuz (tun/yangi start)": {
+      "spearmanR10": 0.799,
+      "spearmanR60": 0.93,
+      "rankErrorPct": 8.555,
+      "jumpErrR25": 21.349,
+      "jumpErrR30": 18.441,
+      "jumpErrR40": 13.414,
+      "jumpErrR60": 8.499,
+      "poorPct": 0.938,
+      "jumpPoorPct": 0.475,
+      "upsetPct": 14.213,
+      "botPct": 15.05,
+      "waitS": 3.952,
+      "p90WaitS": 10.502,
+      "recalPer1000": 0,
+      "cappedPer1000": 4.651,
+      "afsonaPctV06": 0,
+      "yogochPct": 44.345,
+      "afsonaPctCurrent": 0
+    }
+  },
+  "results": [
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5195,
+      "botBattles": 248,
+      "botShare": 0.023,
+      "poorShare": 0.005,
+      "upsetShare": 0.2,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.283,
+      "p90WaitMatchedS": 1.935,
+      "recalibrationsPer1000": 0.289,
+      "cappedPer1000": 2.31,
+      "spearmanByRound": {
+        "r5": 0.821,
+        "r10": 0.843,
+        "r20": 0.899,
+        "r40": 0.957,
+        "r60": 0.98
+      },
+      "meanRankErrorPct": 4.313,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.416,
+          "Bronza": 23.993,
+          "Kumush": 22.148,
+          "Oltin": 12.248,
+          "Platina": 3.691,
+          "Afsona": 0.503
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.416,
+          "Bronza": 23.993,
+          "Kumush": 22.148,
+          "Oltin": 12.248,
+          "Platina": 3.691,
+          "Afsona": 0.503
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 25.987,
+        "r23": 22.678,
+        "r25": 20.494,
+        "r30": 16.875,
+        "r40": 9.948,
+        "r60": 6.431
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 516,
+        "p50": 905,
+        "p90": 1296,
+        "p99": 1557
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5281,
+      "botBattles": 250,
+      "botShare": 0.023,
+      "poorShare": 0.005,
+      "upsetShare": 0.193,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.267,
+      "p90WaitMatchedS": 1.887,
+      "recalibrationsPer1000": 0.095,
+      "cappedPer1000": 2.462,
+      "spearmanByRound": {
+        "r5": 0.74,
+        "r10": 0.828,
+        "r20": 0.91,
+        "r40": 0.958,
+        "r60": 0.983
+      },
+      "meanRankErrorPct": 4.016,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 36.409,
+          "Bronza": 26.174,
+          "Kumush": 20.638,
+          "Oltin": 11.913,
+          "Platina": 4.362,
+          "Afsona": 0.503
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 36.409,
+          "Bronza": 26.174,
+          "Kumush": 20.638,
+          "Oltin": 11.913,
+          "Platina": 4.362,
+          "Afsona": 0.503
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 22.382,
+        "r23": 21.267,
+        "r25": 19.152,
+        "r30": 15.228,
+        "r40": 11.469,
+        "r60": 4.439
+      },
+      "jumpPoorShare": 0.001,
+      "mbPercentiles": {
+        "p10": 508,
+        "p50": 902,
+        "p90": 1286,
+        "p99": 1571
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5300,
+      "botBattles": 221,
+      "botShare": 0.02,
+      "poorShare": 0.003,
+      "upsetShare": 0.202,
+      "meanAbsExpectedGap": 0.025,
+      "meanWaitMatchedS": 1.3,
+      "p90WaitMatchedS": 1.922,
+      "recalibrationsPer1000": 0.094,
+      "cappedPer1000": 1.604,
+      "spearmanByRound": {
+        "r5": 0.832,
+        "r10": 0.852,
+        "r20": 0.904,
+        "r40": 0.963,
+        "r60": 0.982
+      },
+      "meanRankErrorPct": 4.074,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.625,
+          "Bronza": 25.251,
+          "Kumush": 20.736,
+          "Oltin": 11.706,
+          "Platina": 4.181,
+          "Afsona": 0.502
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.625,
+          "Bronza": 25.251,
+          "Kumush": 20.736,
+          "Oltin": 11.706,
+          "Platina": 4.181,
+          "Afsona": 0.502
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 21.871,
+        "r23": 19.872,
+        "r25": 18.681,
+        "r30": 14.443,
+        "r40": 8.864,
+        "r60": 4.579
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 507,
+        "p50": 898,
+        "p90": 1286,
+        "p99": 1570
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5255,
+      "botBattles": 267,
+      "botShare": 0.025,
+      "poorShare": 0.006,
+      "upsetShare": 0.2,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.274,
+      "p90WaitMatchedS": 1.888,
+      "recalibrationsPer1000": 0.095,
+      "cappedPer1000": 3.235,
+      "spearmanByRound": {
+        "r5": 0.784,
+        "r10": 0.836,
+        "r20": 0.902,
+        "r40": 0.954,
+        "r60": 0.981
+      },
+      "meanRankErrorPct": 3.974,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.351,
+          "Bronza": 25.637,
+          "Kumush": 20.374,
+          "Oltin": 12.054,
+          "Platina": 4.075,
+          "Afsona": 0.509
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.351,
+          "Bronza": 25.637,
+          "Kumush": 20.374,
+          "Oltin": 12.054,
+          "Platina": 4.075,
+          "Afsona": 0.509
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 27.481,
+        "r23": 24.247,
+        "r25": 21.491,
+        "r30": 17.007,
+        "r40": 10.954,
+        "r60": 5.843
+      },
+      "jumpPoorShare": 0.004,
+      "mbPercentiles": {
+        "p10": 503,
+        "p50": 895,
+        "p90": 1294,
+        "p99": 1569
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5281,
+      "botBattles": 241,
+      "botShare": 0.022,
+      "poorShare": 0.006,
+      "upsetShare": 0.203,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.268,
+      "p90WaitMatchedS": 1.85,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.935,
+      "spearmanByRound": {
+        "r5": 0.793,
+        "r10": 0.821,
+        "r20": 0.913,
+        "r40": 0.967,
+        "r60": 0.983
+      },
+      "meanRankErrorPct": 3.928,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.374,
+          "Bronza": 26.768,
+          "Kumush": 19.36,
+          "Oltin": 11.616,
+          "Platina": 4.377,
+          "Afsona": 0.505
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.374,
+          "Bronza": 26.768,
+          "Kumush": 19.36,
+          "Oltin": 11.616,
+          "Platina": 4.377,
+          "Afsona": 0.505
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 20.741,
+        "r23": 18.76,
+        "r25": 16.41,
+        "r30": 11.42,
+        "r40": 6.382,
+        "r60": 4.264
+      },
+      "jumpPoorShare": 0.002,
+      "mbPercentiles": {
+        "p10": 518,
+        "p50": 890,
+        "p90": 1290,
+        "p99": 1562
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5292,
+      "botBattles": 251,
+      "botShare": 0.023,
+      "poorShare": 0.005,
+      "upsetShare": 0.199,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.308,
+      "p90WaitMatchedS": 1.916,
+      "recalibrationsPer1000": 0.094,
+      "cappedPer1000": 2.74,
+      "spearmanByRound": {
+        "r5": 0.673,
+        "r10": 0.824,
+        "r20": 0.905,
+        "r40": 0.956,
+        "r60": 0.982
+      },
+      "meanRankErrorPct": 4.03,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.099,
+          "Bronza": 25.97,
+          "Kumush": 20.236,
+          "Oltin": 12.479,
+          "Platina": 3.71,
+          "Afsona": 0.506
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.099,
+          "Bronza": 25.97,
+          "Kumush": 20.236,
+          "Oltin": 12.479,
+          "Platina": 3.71,
+          "Afsona": 0.506
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 24.557,
+        "r23": 23.125,
+        "r25": 20.742,
+        "r30": 16.139,
+        "r40": 10.72,
+        "r60": 4.991
+      },
+      "jumpPoorShare": 0.004,
+      "mbPercentiles": {
+        "p10": 514,
+        "p50": 902,
+        "p90": 1297,
+        "p99": 1567
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5274,
+      "botBattles": 236,
+      "botShare": 0.022,
+      "poorShare": 0.005,
+      "upsetShare": 0.201,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.315,
+      "p90WaitMatchedS": 1.926,
+      "recalibrationsPer1000": 0.19,
+      "cappedPer1000": 2.56,
+      "spearmanByRound": {
+        "r5": 0.738,
+        "r10": 0.81,
+        "r20": 0.895,
+        "r40": 0.958,
+        "r60": 0.98
+      },
+      "meanRankErrorPct": 4.324,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 38.28,
+          "Bronza": 24.452,
+          "Kumush": 20.742,
+          "Oltin": 11.467,
+          "Platina": 4.216,
+          "Afsona": 0.843
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 38.28,
+          "Bronza": 24.452,
+          "Kumush": 20.742,
+          "Oltin": 11.467,
+          "Platina": 4.216,
+          "Afsona": 0.843
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 22.822,
+        "r23": 20.128,
+        "r25": 17.572,
+        "r30": 13.19,
+        "r40": 8.93,
+        "r60": 4.609
+      },
+      "jumpPoorShare": 0.005,
+      "mbPercentiles": {
+        "p10": 499,
+        "p50": 898,
+        "p90": 1285,
+        "p99": 1581
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5274,
+      "botBattles": 245,
+      "botShare": 0.023,
+      "poorShare": 0.005,
+      "upsetShare": 0.199,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.303,
+      "p90WaitMatchedS": 1.896,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.56,
+      "spearmanByRound": {
+        "r5": 0.776,
+        "r10": 0.848,
+        "r20": 0.912,
+        "r40": 0.964,
+        "r60": 0.984
+      },
+      "meanRankErrorPct": 3.86,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.943,
+          "Bronza": 24.958,
+          "Kumush": 21.417,
+          "Oltin": 11.13,
+          "Platina": 3.879,
+          "Afsona": 0.675
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.943,
+          "Bronza": 24.958,
+          "Kumush": 21.417,
+          "Oltin": 11.13,
+          "Platina": 3.879,
+          "Afsona": 0.675
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 24.78,
+        "r23": 22.414,
+        "r25": 20.45,
+        "r30": 14.425,
+        "r40": 10.576,
+        "r60": 5.082
+      },
+      "jumpPoorShare": 0.002,
+      "mbPercentiles": {
+        "p10": 512,
+        "p50": 900,
+        "p90": 1289,
+        "p99": 1565
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5227,
+      "botBattles": 263,
+      "botShare": 0.025,
+      "poorShare": 0.004,
+      "upsetShare": 0.208,
+      "meanAbsExpectedGap": 0.027,
+      "meanWaitMatchedS": 1.399,
+      "p90WaitMatchedS": 1.948,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.2,
+      "spearmanByRound": {
+        "r5": 0.797,
+        "r10": 0.835,
+        "r20": 0.896,
+        "r40": 0.955,
+        "r60": 0.98
+      },
+      "meanRankErrorPct": 4.311,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 36.905,
+          "Bronza": 25,
+          "Kumush": 21.259,
+          "Oltin": 11.054,
+          "Platina": 4.932,
+          "Afsona": 0.85
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 36.905,
+          "Bronza": 25,
+          "Kumush": 21.259,
+          "Oltin": 11.054,
+          "Platina": 4.932,
+          "Afsona": 0.85
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 22.896,
+        "r23": 22.412,
+        "r25": 19.394,
+        "r30": 14.966,
+        "r40": 8.492,
+        "r60": 5.097
+      },
+      "jumpPoorShare": 0.006,
+      "mbPercentiles": {
+        "p10": 500,
+        "p50": 907,
+        "p90": 1304,
+        "p99": 1589
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5258,
+      "botBattles": 283,
+      "botShare": 0.026,
+      "poorShare": 0.007,
+      "upsetShare": 0.199,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.316,
+      "p90WaitMatchedS": 1.935,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 3.328,
+      "spearmanByRound": {
+        "r5": 0.786,
+        "r10": 0.826,
+        "r20": 0.898,
+        "r40": 0.958,
+        "r60": 0.981
+      },
+      "meanRankErrorPct": 4.176,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.288,
+          "Bronza": 24.407,
+          "Kumush": 21.525,
+          "Oltin": 11.017,
+          "Platina": 4.576,
+          "Afsona": 1.186
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.288,
+          "Bronza": 24.407,
+          "Kumush": 21.525,
+          "Oltin": 11.017,
+          "Platina": 4.576,
+          "Afsona": 1.186
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 28.131,
+        "r23": 24.667,
+        "r25": 22.124,
+        "r30": 17.24,
+        "r40": 9.829,
+        "r60": 4.587
+      },
+      "jumpPoorShare": 0.007,
+      "mbPercentiles": {
+        "p10": 499,
+        "p50": 904,
+        "p90": 1303,
+        "p99": 1631
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5295,
+      "botBattles": 260,
+      "botShare": 0.024,
+      "poorShare": 0.005,
+      "upsetShare": 0.204,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.358,
+      "p90WaitMatchedS": 1.933,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.266,
+      "spearmanByRound": {
+        "r5": 0.732,
+        "r10": 0.818,
+        "r20": 0.91,
+        "r40": 0.961,
+        "r60": 0.981
+      },
+      "meanRankErrorPct": 4.043,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 36.807,
+          "Bronza": 24.706,
+          "Kumush": 20.336,
+          "Oltin": 12.605,
+          "Platina": 4.874,
+          "Afsona": 0.672
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 36.807,
+          "Bronza": 24.706,
+          "Kumush": 20.336,
+          "Oltin": 12.605,
+          "Platina": 4.874,
+          "Afsona": 0.672
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 21.831,
+        "r23": 19.836,
+        "r25": 17.609,
+        "r30": 14.634,
+        "r40": 10.028,
+        "r60": 5.063
+      },
+      "jumpPoorShare": 0.002,
+      "mbPercentiles": {
+        "p10": 517,
+        "p50": 905,
+        "p90": 1297,
+        "p99": 1584
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5259,
+      "botBattles": 278,
+      "botShare": 0.026,
+      "poorShare": 0.006,
+      "upsetShare": 0.204,
+      "meanAbsExpectedGap": 0.027,
+      "meanWaitMatchedS": 1.305,
+      "p90WaitMatchedS": 1.899,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 3.042,
+      "spearmanByRound": {
+        "r5": 0.786,
+        "r10": 0.848,
+        "r20": 0.908,
+        "r40": 0.958,
+        "r60": 0.98
+      },
+      "meanRankErrorPct": 4.291,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 36.395,
+          "Bronza": 25.17,
+          "Kumush": 20.748,
+          "Oltin": 11.565,
+          "Platina": 4.932,
+          "Afsona": 1.19
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 36.395,
+          "Bronza": 25.17,
+          "Kumush": 20.748,
+          "Oltin": 11.565,
+          "Platina": 4.932,
+          "Afsona": 1.19
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 23.762,
+        "r23": 20.856,
+        "r25": 18.509,
+        "r30": 14.202,
+        "r40": 9.815,
+        "r60": 5.092
+      },
+      "jumpPoorShare": 0.002,
+      "mbPercentiles": {
+        "p10": 492,
+        "p50": 905,
+        "p90": 1315,
+        "p99": 1641
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5278,
+      "botBattles": 276,
+      "botShare": 0.025,
+      "poorShare": 0.005,
+      "upsetShare": 0.201,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.26,
+      "p90WaitMatchedS": 1.863,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.558,
+      "spearmanByRound": {
+        "r5": 0.829,
+        "r10": 0.839,
+        "r20": 0.92,
+        "r40": 0.967,
+        "r60": 0.984
+      },
+      "meanRankErrorPct": 3.858,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 36.7,
+          "Bronza": 24.916,
+          "Kumush": 20.539,
+          "Oltin": 12.121,
+          "Platina": 4.882,
+          "Afsona": 0.842
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 36.7,
+          "Bronza": 24.916,
+          "Kumush": 20.539,
+          "Oltin": 12.121,
+          "Platina": 4.882,
+          "Afsona": 0.842
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 21.854,
+        "r23": 19.743,
+        "r25": 16.76,
+        "r30": 12.707,
+        "r40": 8.135,
+        "r60": 5.044
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 509,
+        "p50": 905,
+        "p90": 1311,
+        "p99": 1578
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5243,
+      "botBattles": 267,
+      "botShare": 0.025,
+      "poorShare": 0.005,
+      "upsetShare": 0.211,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.261,
+      "p90WaitMatchedS": 1.887,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.575,
+      "spearmanByRound": {
+        "r5": 0.754,
+        "r10": 0.832,
+        "r20": 0.914,
+        "r40": 0.959,
+        "r60": 0.98
+      },
+      "meanRankErrorPct": 4.278,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 38.031,
+          "Bronza": 25.806,
+          "Kumush": 19.185,
+          "Oltin": 11.715,
+          "Platina": 3.905,
+          "Afsona": 1.358
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 38.031,
+          "Bronza": 25.806,
+          "Kumush": 19.185,
+          "Oltin": 11.715,
+          "Platina": 3.905,
+          "Afsona": 1.358
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 21.886,
+        "r23": 19.463,
+        "r25": 18.305,
+        "r30": 13.913,
+        "r40": 8.953,
+        "r60": 4.713
+      },
+      "jumpPoorShare": 0.003,
+      "mbPercentiles": {
+        "p10": 495,
+        "p50": 895,
+        "p90": 1307,
+        "p99": 1662
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5268,
+      "botBattles": 274,
+      "botShare": 0.025,
+      "poorShare": 0.004,
+      "upsetShare": 0.208,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.286,
+      "p90WaitMatchedS": 1.894,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 1.898,
+      "spearmanByRound": {
+        "r5": 0.753,
+        "r10": 0.834,
+        "r20": 0.913,
+        "r40": 0.961,
+        "r60": 0.982
+      },
+      "meanRankErrorPct": 4.035,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.669,
+          "Bronza": 24.493,
+          "Kumush": 20.777,
+          "Oltin": 11.486,
+          "Platina": 4.73,
+          "Afsona": 0.845
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.669,
+          "Bronza": 24.493,
+          "Kumush": 20.777,
+          "Oltin": 11.486,
+          "Platina": 4.73,
+          "Afsona": 0.845
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 23.051,
+        "r23": 21.635,
+        "r25": 19.974,
+        "r30": 14.97,
+        "r40": 9.357,
+        "r60": 4.877
+      },
+      "jumpPoorShare": 0.003,
+      "mbPercentiles": {
+        "p10": 502,
+        "p50": 901,
+        "p90": 1298,
+        "p99": 1599
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5256,
+      "botBattles": 302,
+      "botShare": 0.028,
+      "poorShare": 0.004,
+      "upsetShare": 0.201,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.308,
+      "p90WaitMatchedS": 1.899,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.188,
+      "spearmanByRound": {
+        "r5": 0.803,
+        "r10": 0.847,
+        "r20": 0.912,
+        "r40": 0.965,
+        "r60": 0.983
+      },
+      "meanRankErrorPct": 3.981,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.479,
+          "Bronza": 24.361,
+          "Kumush": 21.976,
+          "Oltin": 10.903,
+          "Platina": 4.429,
+          "Afsona": 0.852
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.479,
+          "Bronza": 24.361,
+          "Kumush": 21.976,
+          "Oltin": 10.903,
+          "Platina": 4.429,
+          "Afsona": 0.852
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 22.771,
+        "r23": 20.426,
+        "r25": 19.221,
+        "r30": 14.393,
+        "r40": 9.325,
+        "r60": 4.083
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 497,
+        "p50": 908,
+        "p90": 1282,
+        "p99": 1590
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5230,
+      "botBattles": 266,
+      "botShare": 0.025,
+      "poorShare": 0.005,
+      "upsetShare": 0.202,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.333,
+      "p90WaitMatchedS": 1.935,
+      "recalibrationsPer1000": 0.096,
+      "cappedPer1000": 2.677,
+      "spearmanByRound": {
+        "r5": 0.775,
+        "r10": 0.841,
+        "r20": 0.897,
+        "r40": 0.957,
+        "r60": 0.98
+      },
+      "meanRankErrorPct": 4.247,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 36.807,
+          "Bronza": 24.706,
+          "Kumush": 21.681,
+          "Oltin": 11.765,
+          "Platina": 3.866,
+          "Afsona": 1.176
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 36.807,
+          "Bronza": 24.706,
+          "Kumush": 21.681,
+          "Oltin": 11.765,
+          "Platina": 3.866,
+          "Afsona": 1.176
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 23.877,
+        "r23": 20.771,
+        "r25": 17.377,
+        "r30": 14.988,
+        "r40": 9.444,
+        "r60": 4.007
+      },
+      "jumpPoorShare": 0.008,
+      "mbPercentiles": {
+        "p10": 515,
+        "p50": 908,
+        "p90": 1300,
+        "p99": 1610
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5254,
+      "botBattles": 277,
+      "botShare": 0.026,
+      "poorShare": 0.008,
+      "upsetShare": 0.199,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.285,
+      "p90WaitMatchedS": 1.884,
+      "recalibrationsPer1000": 0.476,
+      "cappedPer1000": 3.807,
+      "spearmanByRound": {
+        "r5": 0.762,
+        "r10": 0.833,
+        "r20": 0.903,
+        "r40": 0.961,
+        "r60": 0.981
+      },
+      "meanRankErrorPct": 4.191,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 38.917,
+          "Bronza": 23.858,
+          "Kumush": 20.305,
+          "Oltin": 11.844,
+          "Platina": 4.061,
+          "Afsona": 1.015
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 38.917,
+          "Bronza": 23.858,
+          "Kumush": 20.305,
+          "Oltin": 11.844,
+          "Platina": 4.061,
+          "Afsona": 1.015
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 18.855,
+        "r23": 18.106,
+        "r25": 15.84,
+        "r30": 11.402,
+        "r40": 6.707,
+        "r60": 4.253
+      },
+      "jumpPoorShare": 0.005,
+      "mbPercentiles": {
+        "p10": 495,
+        "p50": 901,
+        "p90": 1300,
+        "p99": 1602
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5297,
+      "botBattles": 242,
+      "botShare": 0.022,
+      "poorShare": 0.005,
+      "upsetShare": 0.204,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.266,
+      "p90WaitMatchedS": 1.835,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.265,
+      "spearmanByRound": {
+        "r5": 0.816,
+        "r10": 0.822,
+        "r20": 0.904,
+        "r40": 0.959,
+        "r60": 0.981
+      },
+      "meanRankErrorPct": 4.122,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.143,
+          "Bronza": 24.538,
+          "Kumush": 21.345,
+          "Oltin": 12.437,
+          "Platina": 3.866,
+          "Afsona": 0.672
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.143,
+          "Bronza": 24.538,
+          "Kumush": 21.345,
+          "Oltin": 12.437,
+          "Platina": 3.866,
+          "Afsona": 0.672
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 25.765,
+        "r23": 23.058,
+        "r25": 20.462,
+        "r30": 15.535,
+        "r40": 9.173,
+        "r60": 4.01
+      },
+      "jumpPoorShare": 0.005,
+      "mbPercentiles": {
+        "p10": 508,
+        "p50": 907,
+        "p90": 1296,
+        "p99": 1560
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5229,
+      "botBattles": 275,
+      "botShare": 0.026,
+      "poorShare": 0.006,
+      "upsetShare": 0.213,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.324,
+      "p90WaitMatchedS": 1.902,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.869,
+      "spearmanByRound": {
+        "r5": 0.777,
+        "r10": 0.831,
+        "r20": 0.907,
+        "r40": 0.954,
+        "r60": 0.977
+      },
+      "meanRankErrorPct": 4.55,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.458,
+          "Bronza": 24.068,
+          "Kumush": 20.508,
+          "Oltin": 12.542,
+          "Platina": 4.407,
+          "Afsona": 1.017
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.458,
+          "Bronza": 24.068,
+          "Kumush": 20.508,
+          "Oltin": 12.542,
+          "Platina": 4.407,
+          "Afsona": 1.017
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 25.514,
+        "r23": 24.11,
+        "r25": 21.88,
+        "r30": 16.066,
+        "r40": 10.797,
+        "r60": 5.686
+      },
+      "jumpPoorShare": 0.007,
+      "mbPercentiles": {
+        "p10": 507,
+        "p50": 903,
+        "p90": 1308,
+        "p99": 1643
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5272,
+      "botBattles": 276,
+      "botShare": 0.026,
+      "poorShare": 0.005,
+      "upsetShare": 0.207,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.268,
+      "p90WaitMatchedS": 1.885,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.656,
+      "spearmanByRound": {
+        "r5": 0.846,
+        "r10": 0.843,
+        "r20": 0.905,
+        "r40": 0.966,
+        "r60": 0.984
+      },
+      "meanRankErrorPct": 3.842,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.943,
+          "Bronza": 24.958,
+          "Kumush": 20.236,
+          "Oltin": 11.636,
+          "Platina": 4.384,
+          "Afsona": 0.843
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.943,
+          "Bronza": 24.958,
+          "Kumush": 20.236,
+          "Oltin": 11.636,
+          "Platina": 4.384,
+          "Afsona": 0.843
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 23.675,
+        "r23": 21.433,
+        "r25": 18.664,
+        "r30": 13.217,
+        "r40": 8.372,
+        "r60": 4.148
+      },
+      "jumpPoorShare": 0.003,
+      "mbPercentiles": {
+        "p10": 497,
+        "p50": 893,
+        "p90": 1312,
+        "p99": 1566
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5265,
+      "botBattles": 268,
+      "botShare": 0.025,
+      "poorShare": 0.005,
+      "upsetShare": 0.208,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.324,
+      "p90WaitMatchedS": 1.922,
+      "recalibrationsPer1000": 0.095,
+      "cappedPer1000": 2.469,
+      "spearmanByRound": {
+        "r5": 0.663,
+        "r10": 0.803,
+        "r20": 0.904,
+        "r40": 0.961,
+        "r60": 0.983
+      },
+      "meanRankErrorPct": 4.052,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.925,
+          "Bronza": 24.66,
+          "Kumush": 20.748,
+          "Oltin": 11.395,
+          "Platina": 4.592,
+          "Afsona": 0.68
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.925,
+          "Bronza": 24.66,
+          "Kumush": 20.748,
+          "Oltin": 11.395,
+          "Platina": 4.592,
+          "Afsona": 0.68
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 20.293,
+        "r23": 18.885,
+        "r25": 17.04,
+        "r30": 13.566,
+        "r40": 8.211,
+        "r60": 3.362
+      },
+      "jumpPoorShare": 0.001,
+      "mbPercentiles": {
+        "p10": 498,
+        "p50": 902,
+        "p90": 1294,
+        "p99": 1580
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5267,
+      "botBattles": 283,
+      "botShare": 0.026,
+      "poorShare": 0.006,
+      "upsetShare": 0.194,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.312,
+      "p90WaitMatchedS": 1.931,
+      "recalibrationsPer1000": 0.285,
+      "cappedPer1000": 3.133,
+      "spearmanByRound": {
+        "r5": 0.738,
+        "r10": 0.825,
+        "r20": 0.896,
+        "r40": 0.959,
+        "r60": 0.983
+      },
+      "meanRankErrorPct": 3.945,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 38.435,
+          "Bronza": 23.639,
+          "Kumush": 20.408,
+          "Oltin": 12.245,
+          "Platina": 4.422,
+          "Afsona": 0.85
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 38.435,
+          "Bronza": 23.639,
+          "Kumush": 20.408,
+          "Oltin": 12.245,
+          "Platina": 4.422,
+          "Afsona": 0.85
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 21.581,
+        "r23": 18.908,
+        "r25": 17.305,
+        "r30": 12.888,
+        "r40": 7.668,
+        "r60": 4.6
+      },
+      "jumpPoorShare": 0.003,
+      "mbPercentiles": {
+        "p10": 488,
+        "p50": 907,
+        "p90": 1302,
+        "p99": 1596
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — katta hovuz",
+      "population": 600,
+      "onlineShare": 0.3,
+      "rounds": 60,
+      "ratedBattles": 5262,
+      "botBattles": 257,
+      "botShare": 0.024,
+      "poorShare": 0.005,
+      "upsetShare": 0.204,
+      "meanAbsExpectedGap": 0.026,
+      "meanWaitMatchedS": 1.288,
+      "p90WaitMatchedS": 1.891,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.281,
+      "spearmanByRound": {
+        "r5": 0.776,
+        "r10": 0.851,
+        "r20": 0.912,
+        "r40": 0.963,
+        "r60": 0.982
+      },
+      "meanRankErrorPct": 4.014,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.081,
+          "Bronza": 25.839,
+          "Kumush": 20.302,
+          "Oltin": 11.577,
+          "Platina": 3.691,
+          "Afsona": 1.51
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.081,
+          "Bronza": 25.839,
+          "Kumush": 20.302,
+          "Oltin": 11.577,
+          "Platina": 3.691,
+          "Afsona": 1.51
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 22.429,
+        "r23": 19.306,
+        "r25": 17.247,
+        "r30": 14.313,
+        "r40": 9.552,
+        "r60": 4.648
+      },
+      "jumpPoorShare": 0.002,
+      "mbPercentiles": {
+        "p10": 506,
+        "p50": 902,
+        "p90": 1302,
+        "p99": 1634
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 472,
+      "botBattles": 161,
+      "botShare": 0.146,
+      "poorShare": 0.013,
+      "upsetShare": 0.133,
+      "meanAbsExpectedGap": 0.04,
+      "meanWaitMatchedS": 4.221,
+      "p90WaitMatchedS": 10.833,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 6.356,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.775,
+        "r20": 0.838,
+        "r40": 0.874,
+        "r60": 0.925
+      },
+      "meanRankErrorPct": 10.606,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 33.333,
+          "Bronza": 42.424,
+          "Kumush": 12.121,
+          "Oltin": 12.121
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 33.333,
+          "Bronza": 42.424,
+          "Kumush": 12.121,
+          "Oltin": 12.121
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 35.692,
+        "r23": 37.662,
+        "r25": 34.568,
+        "r30": 33.333,
+        "r40": 25.844,
+        "r60": 16.85
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 689,
+        "p50": 837,
+        "p90": 1280,
+        "p99": 1347
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 452,
+      "botBattles": 155,
+      "botShare": 0.146,
+      "poorShare": 0.009,
+      "upsetShare": 0.157,
+      "meanAbsExpectedGap": 0.035,
+      "meanWaitMatchedS": 3.703,
+      "p90WaitMatchedS": 10.158,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 4.425,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.89,
+        "r20": 0.802,
+        "r40": 0.855,
+        "r60": 0.92
+      },
+      "meanRankErrorPct": 8.421,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 45,
+          "Bronza": 30,
+          "Kumush": 25
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 45,
+          "Bronza": 30,
+          "Kumush": 25
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 15.556,
+        "r23": 10.957,
+        "r25": 12.573,
+        "r30": 9.59,
+        "r40": 11.538,
+        "r60": 7.623
+      },
+      "jumpPoorShare": 0.015,
+      "mbPercentiles": {
+        "p10": 648,
+        "p50": 832,
+        "p90": 1084,
+        "p99": 1091
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 455,
+      "botBattles": 165,
+      "botShare": 0.153,
+      "poorShare": 0.007,
+      "upsetShare": 0.145,
+      "meanAbsExpectedGap": 0.037,
+      "meanWaitMatchedS": 3.422,
+      "p90WaitMatchedS": 10.132,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 3.297,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.81,
+        "r20": 0.817,
+        "r40": 0.897,
+        "r60": 0.926
+      },
+      "meanRankErrorPct": 7.937,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 42.857,
+          "Bronza": 39.286,
+          "Kumush": 17.857
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 42.857,
+          "Bronza": 39.286,
+          "Kumush": 17.857
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 23.684,
+        "r23": 17.813,
+        "r25": 13.973,
+        "r30": 12.422,
+        "r40": 10.601,
+        "r60": 6.949
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 535,
+        "p50": 816,
+        "p90": 1060,
+        "p99": 1177
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 436,
+      "botBattles": 178,
+      "botShare": 0.17,
+      "poorShare": 0.011,
+      "upsetShare": 0.142,
+      "meanAbsExpectedGap": 0.04,
+      "meanWaitMatchedS": 3.955,
+      "p90WaitMatchedS": 10.604,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 5.734,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.895,
+        "r20": 0.664,
+        "r40": 0.801,
+        "r60": 0.893
+      },
+      "meanRankErrorPct": 11.858,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 43.478,
+          "Bronza": 34.783,
+          "Kumush": 21.739
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 43.478,
+          "Bronza": 34.783,
+          "Kumush": 21.739
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 23.974,
+        "r23": 23.232,
+        "r25": 21.018,
+        "r30": 17.127,
+        "r40": 15.298,
+        "r60": 10.129
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 472,
+        "p50": 824,
+        "p90": 1105,
+        "p99": 1192
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 479,
+      "botBattles": 166,
+      "botShare": 0.148,
+      "poorShare": 0.01,
+      "upsetShare": 0.142,
+      "meanAbsExpectedGap": 0.04,
+      "meanWaitMatchedS": 3.926,
+      "p90WaitMatchedS": 10.527,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 5.219,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.718,
+        "r20": 0.833,
+        "r40": 0.915,
+        "r60": 0.954
+      },
+      "meanRankErrorPct": 6.022,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 38.71,
+          "Bronza": 38.71,
+          "Kumush": 22.581
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 38.71,
+          "Bronza": 38.71,
+          "Kumush": 22.581
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": null,
+        "r23": 16.86,
+        "r25": 16.304,
+        "r30": 18.827,
+        "r40": 14.609,
+        "r60": 5.791
+      },
+      "jumpPoorShare": 0.059,
+      "mbPercentiles": {
+        "p10": 566,
+        "p50": 863,
+        "p90": 1058,
+        "p99": 1161
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 440,
+      "botBattles": 175,
+      "botShare": 0.166,
+      "poorShare": 0.005,
+      "upsetShare": 0.159,
+      "meanAbsExpectedGap": 0.038,
+      "meanWaitMatchedS": 3.823,
+      "p90WaitMatchedS": 10.399,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.273,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.887,
+        "r20": 0.889,
+        "r40": 0.896,
+        "r60": 0.92
+      },
+      "meanRankErrorPct": 5.195,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 45.455,
+          "Bronza": 40.909,
+          "Oltin": 9.091,
+          "Platina": 4.545
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 45.455,
+          "Bronza": 40.909,
+          "Oltin": 9.091,
+          "Platina": 4.545
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 20.072,
+        "r23": 18.403,
+        "r25": 18.93,
+        "r30": 17.49,
+        "r40": 14.489,
+        "r60": 12.677
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 435,
+        "p50": 810,
+        "p90": 1238,
+        "p99": 1402
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 476,
+      "botBattles": 154,
+      "botShare": 0.139,
+      "poorShare": 0.006,
+      "upsetShare": 0.13,
+      "meanAbsExpectedGap": 0.043,
+      "meanWaitMatchedS": 4.52,
+      "p90WaitMatchedS": 15.308,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 3.151,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.849,
+        "r20": 0.87,
+        "r40": 0.92,
+        "r60": 0.953
+      },
+      "meanRankErrorPct": 9.247,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 41.935,
+          "Bronza": 48.387,
+          "Kumush": 9.677
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 41.935,
+          "Bronza": 48.387,
+          "Kumush": 9.677
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 20.149,
+        "r23": 15.65,
+        "r25": 15.882,
+        "r30": 12.573,
+        "r40": 9.334,
+        "r60": 7.165
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 510,
+        "p50": 837,
+        "p90": 995,
+        "p99": 1144
+      }
+    },
+    {
+      "variant": "A v0.1 paket (RD+40, RD≥250, +8) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 440,
+      "botBattles": 167,
+      "botShare": 0.16,
+      "poorShare": 0.025,
+      "upsetShare": 0.15,
+      "meanAbsExpectedGap": 0.034,
+      "meanWaitMatchedS": 3.331,
+      "p90WaitMatchedS": 9.771,
+      "recalibrationsPer1000": 1.136,
+      "cappedPer1000": 12.5,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.775,
+        "r20": 0.782,
+        "r40": 0.826,
+        "r60": 0.876
+      },
+      "meanRankErrorPct": 10.823,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 50,
+          "Bronza": 22.727,
+          "Kumush": 22.727,
+          "Oltin": 4.545
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 50,
+          "Bronza": 22.727,
+          "Kumush": 22.727,
+          "Oltin": 4.545
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 22.297,
+        "r23": 20.679,
+        "r25": 17.196,
+        "r30": 12.585,
+        "r40": 11.825,
+        "r60": 11.092
+      },
+      "jumpPoorShare": 0.029,
+      "mbPercentiles": {
+        "p10": 538,
+        "p50": 825,
+        "p90": 1162,
+        "p99": 1275
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 462,
+      "botBattles": 168,
+      "botShare": 0.154,
+      "poorShare": 0.009,
+      "upsetShare": 0.16,
+      "meanAbsExpectedGap": 0.04,
+      "meanWaitMatchedS": 4.056,
+      "p90WaitMatchedS": 10.776,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 4.329,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.857,
+        "r20": 0.854,
+        "r40": 0.912,
+        "r60": 0.934
+      },
+      "meanRankErrorPct": 11.333,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 48,
+          "Bronza": 32,
+          "Kumush": 20
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 48,
+          "Bronza": 32,
+          "Kumush": 20
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 15.909,
+        "r23": 14.557,
+        "r25": 14.888,
+        "r30": 9.621,
+        "r40": 8.011,
+        "r60": 6.053
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 687,
+        "p50": 842,
+        "p90": 1068,
+        "p99": 1101
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 453,
+      "botBattles": 152,
+      "botShare": 0.144,
+      "poorShare": 0.009,
+      "upsetShare": 0.126,
+      "meanAbsExpectedGap": 0.039,
+      "meanWaitMatchedS": 4.046,
+      "p90WaitMatchedS": 10.5,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 4.415,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.89,
+        "r20": 0.906,
+        "r40": 0.884,
+        "r60": 0.939
+      },
+      "meanRankErrorPct": 8.696,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 13.043,
+          "Bronza": 39.13,
+          "Kumush": 47.826
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 13.043,
+          "Bronza": 39.13,
+          "Kumush": 47.826
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 25.253,
+        "r23": 22.535,
+        "r25": 22.523,
+        "r30": 20.108,
+        "r40": 12.906,
+        "r60": 8.545
+      },
+      "jumpPoorShare": 0.018,
+      "mbPercentiles": {
+        "p10": 714,
+        "p50": 995,
+        "p90": 1143,
+        "p99": 1196
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 485,
+      "botBattles": 135,
+      "botShare": 0.122,
+      "poorShare": 0.004,
+      "upsetShare": 0.134,
+      "meanAbsExpectedGap": 0.04,
+      "meanWaitMatchedS": 4.172,
+      "p90WaitMatchedS": 10.674,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.062,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.81,
+        "r20": 0.854,
+        "r40": 0.896,
+        "r60": 0.952
+      },
+      "meanRankErrorPct": 8.571,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 36.111,
+          "Bronza": 36.111,
+          "Kumush": 25,
+          "Oltin": 2.778
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 36.111,
+          "Bronza": 36.111,
+          "Kumush": 25,
+          "Oltin": 2.778
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 36.129,
+        "r23": 32.87,
+        "r25": 26.543,
+        "r30": 14.976,
+        "r40": 11.723,
+        "r60": 7.088
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 511,
+        "p50": 852,
+        "p90": 1064,
+        "p99": 1227
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 460,
+      "botBattles": 155,
+      "botShare": 0.144,
+      "poorShare": 0.007,
+      "upsetShare": 0.135,
+      "meanAbsExpectedGap": 0.039,
+      "meanWaitMatchedS": 4.013,
+      "p90WaitMatchedS": 10.654,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 3.261,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.895,
+        "r20": 0.717,
+        "r40": 0.859,
+        "r60": 0.914
+      },
+      "meanRankErrorPct": 9.538,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 53.846,
+          "Bronza": 34.615,
+          "Kumush": 11.538
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 53.846,
+          "Bronza": 34.615,
+          "Kumush": 11.538
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 32.727,
+        "r23": 30.278,
+        "r25": 28.718,
+        "r30": 20.39,
+        "r40": 14.418,
+        "r60": 11.87
+      },
+      "jumpPoorShare": 0.027,
+      "mbPercentiles": {
+        "p10": 456,
+        "p50": 750,
+        "p90": 1049,
+        "p99": 1192
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 468,
+      "botBattles": 152,
+      "botShare": 0.14,
+      "poorShare": 0.013,
+      "upsetShare": 0.132,
+      "meanAbsExpectedGap": 0.039,
+      "meanWaitMatchedS": 3.679,
+      "p90WaitMatchedS": 10.261,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 6.41,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.806,
+        "r20": 0.85,
+        "r40": 0.878,
+        "r60": 0.954
+      },
+      "meanRankErrorPct": 6.65,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.931,
+          "Bronza": 31.034,
+          "Kumush": 27.586,
+          "Oltin": 3.448
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.931,
+          "Bronza": 31.034,
+          "Kumush": 27.586,
+          "Oltin": 3.448
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 20.896,
+        "r23": 20.548,
+        "r25": 19.75,
+        "r30": 19.931,
+        "r40": 11.33,
+        "r60": 5.206
+      },
+      "jumpPoorShare": 0.03,
+      "mbPercentiles": {
+        "p10": 574,
+        "p50": 892,
+        "p90": 1132,
+        "p99": 1292
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 438,
+      "botBattles": 149,
+      "botShare": 0.145,
+      "poorShare": 0.007,
+      "upsetShare": 0.137,
+      "meanAbsExpectedGap": 0.041,
+      "meanWaitMatchedS": 4.088,
+      "p90WaitMatchedS": 10.759,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 3.425,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.887,
+        "r20": 0.907,
+        "r40": 0.912,
+        "r60": 0.946
+      },
+      "meanRankErrorPct": 9.167,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 62.5,
+          "Bronza": 31.25,
+          "Kumush": 6.25
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 62.5,
+          "Bronza": 31.25,
+          "Kumush": 6.25
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 19.63,
+        "r23": 16.234,
+        "r25": 14.583,
+        "r30": 13.978,
+        "r40": 11.177,
+        "r60": 5.873
+      },
+      "jumpPoorShare": 0.014,
+      "mbPercentiles": {
+        "p10": 539,
+        "p50": 770,
+        "p90": 993,
+        "p99": 1056
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 470,
+      "botBattles": 174,
+      "botShare": 0.156,
+      "poorShare": 0.021,
+      "upsetShare": 0.13,
+      "meanAbsExpectedGap": 0.04,
+      "meanWaitMatchedS": 3.967,
+      "p90WaitMatchedS": 10.46,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 10.638,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.959,
+        "r20": 0.841,
+        "r40": 0.889,
+        "r60": 0.931
+      },
+      "meanRankErrorPct": 9.626,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 55.882,
+          "Bronza": 23.529,
+          "Kumush": 20.588
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 55.882,
+          "Bronza": 23.529,
+          "Kumush": 20.588
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 12.395,
+        "r23": 12.667,
+        "r25": 9.652,
+        "r30": 5.731,
+        "r40": 7.89,
+        "r60": 7.288
+      },
+      "jumpPoorShare": 0.038,
+      "mbPercentiles": {
+        "p10": 445,
+        "p50": 761,
+        "p90": 1093,
+        "p99": 1184
+      }
+    },
+    {
+      "variant": "B v0.6 hujjati (RD×1.15, RD=350, 25%) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 443,
+      "botBattles": 158,
+      "botShare": 0.151,
+      "poorShare": 0.014,
+      "upsetShare": 0.14,
+      "meanAbsExpectedGap": 0.037,
+      "meanWaitMatchedS": 3.929,
+      "p90WaitMatchedS": 10.628,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 6.772,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.775,
+        "r20": 0.793,
+        "r40": 0.853,
+        "r60": 0.906
+      },
+      "meanRankErrorPct": 5.667,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 40,
+          "Bronza": 32,
+          "Kumush": 28
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 40,
+          "Bronza": 32,
+          "Kumush": 28
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 25.641,
+        "r23": 24.879,
+        "r25": 23.214,
+        "r30": 22.348,
+        "r40": 21.515,
+        "r60": 10.848
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 474,
+        "p50": 854,
+        "p90": 1081,
+        "p99": 1146
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 468,
+      "botBattles": 170,
+      "botShare": 0.154,
+      "poorShare": 0.015,
+      "upsetShare": 0.147,
+      "meanAbsExpectedGap": 0.038,
+      "meanWaitMatchedS": 3.739,
+      "p90WaitMatchedS": 10.348,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 7.479,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.771,
+        "r20": 0.848,
+        "r40": 0.871,
+        "r60": 0.929
+      },
+      "meanRankErrorPct": 9.117,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 51.852,
+          "Bronza": 25.926,
+          "Kumush": 22.222
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 51.852,
+          "Bronza": 25.926,
+          "Kumush": 22.222
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 27.333,
+        "r23": 25.098,
+        "r25": 19.382,
+        "r30": 18.977,
+        "r40": 14.012,
+        "r60": 7.264
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 432,
+        "p50": 781,
+        "p90": 1063,
+        "p99": 1182
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 452,
+      "botBattles": 159,
+      "botShare": 0.15,
+      "poorShare": 0.007,
+      "upsetShare": 0.128,
+      "meanAbsExpectedGap": 0.038,
+      "meanWaitMatchedS": 4.183,
+      "p90WaitMatchedS": 10.693,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 3.319,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.89,
+        "r20": 0.843,
+        "r40": 0.883,
+        "r60": 0.933
+      },
+      "meanRankErrorPct": 7.115,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 39.13,
+          "Bronza": 43.478,
+          "Kumush": 17.391
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 39.13,
+          "Bronza": 43.478,
+          "Kumush": 17.391
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 34.375,
+        "r23": 35.915,
+        "r25": 30.536,
+        "r30": 19.368,
+        "r40": 12.545,
+        "r60": 6.723
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 646,
+        "p50": 810,
+        "p90": 1123,
+        "p99": 1197
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 463,
+      "botBattles": 153,
+      "botShare": 0.142,
+      "poorShare": 0.009,
+      "upsetShare": 0.151,
+      "meanAbsExpectedGap": 0.04,
+      "meanWaitMatchedS": 4.085,
+      "p90WaitMatchedS": 10.606,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 4.32,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.81,
+        "r20": 0.817,
+        "r40": 0.904,
+        "r60": 0.93
+      },
+      "meanRankErrorPct": 8.696,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 37.5,
+          "Bronza": 41.667,
+          "Kumush": 20.833
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 37.5,
+          "Bronza": 41.667,
+          "Kumush": 20.833
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 23.684,
+        "r23": 18.438,
+        "r25": 17.808,
+        "r30": 13.441,
+        "r40": 7.547,
+        "r60": 7.647
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 583,
+        "p50": 879,
+        "p90": 1069,
+        "p99": 1187
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 436,
+      "botBattles": 171,
+      "botShare": 0.164,
+      "poorShare": 0.007,
+      "upsetShare": 0.122,
+      "meanAbsExpectedGap": 0.039,
+      "meanWaitMatchedS": 4.137,
+      "p90WaitMatchedS": 10.662,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 3.44,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.895,
+        "r20": 0.836,
+        "r40": 0.87,
+        "r60": 0.926
+      },
+      "meanRankErrorPct": 7.115,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 56.522,
+          "Bronza": 21.739,
+          "Kumush": 17.391,
+          "Oltin": 4.348
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 56.522,
+          "Bronza": 21.739,
+          "Kumush": 17.391,
+          "Oltin": 4.348
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 21.814,
+        "r23": 23.611,
+        "r25": 21.81,
+        "r30": 19.286,
+        "r40": 15.714,
+        "r60": 8.315
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 553,
+        "p50": 727,
+        "p90": 1073,
+        "p99": 1269
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 480,
+      "botBattles": 158,
+      "botShare": 0.141,
+      "poorShare": 0.006,
+      "upsetShare": 0.152,
+      "meanAbsExpectedGap": 0.038,
+      "meanWaitMatchedS": 3.936,
+      "p90WaitMatchedS": 10.395,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 3.125,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.517,
+        "r20": 0.879,
+        "r40": 0.896,
+        "r60": 0.93
+      },
+      "meanRankErrorPct": 9.091,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 44.118,
+          "Bronza": 38.235,
+          "Kumush": 14.706,
+          "Oltin": 2.941
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 44.118,
+          "Bronza": 38.235,
+          "Kumush": 14.706,
+          "Oltin": 2.941
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 34.921,
+        "r23": 30.685,
+        "r25": 30,
+        "r30": 27.292,
+        "r40": 19.006,
+        "r60": 11.87
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 588,
+        "p50": 819,
+        "p90": 1064,
+        "p99": 1305
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 440,
+      "botBattles": 155,
+      "botShare": 0.15,
+      "poorShare": 0.014,
+      "upsetShare": 0.118,
+      "meanAbsExpectedGap": 0.039,
+      "meanWaitMatchedS": 3.697,
+      "p90WaitMatchedS": 10.36,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 6.818,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.887,
+        "r20": 0.902,
+        "r40": 0.921,
+        "r60": 0.949
+      },
+      "meanRankErrorPct": 10.333,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 40,
+          "Bronza": 40,
+          "Kumush": 20
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 40,
+          "Bronza": 40,
+          "Kumush": 20
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 18.579,
+        "r23": 16.029,
+        "r25": 16.25,
+        "r30": 15.179,
+        "r40": 10.811,
+        "r60": 9.293
+      },
+      "jumpPoorShare": 0.038,
+      "mbPercentiles": {
+        "p10": 574,
+        "p50": 851,
+        "p90": 1059,
+        "p99": 1145
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 464,
+      "botBattles": 166,
+      "botShare": 0.152,
+      "poorShare": 0.004,
+      "upsetShare": 0.157,
+      "meanAbsExpectedGap": 0.041,
+      "meanWaitMatchedS": 4.227,
+      "p90WaitMatchedS": 10.737,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 2.155,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.849,
+        "r20": 0.869,
+        "r40": 0.883,
+        "r60": 0.931
+      },
+      "meanRankErrorPct": 7.126,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 43.333,
+          "Bronza": 43.333,
+          "Kumush": 10,
+          "Oltin": 3.333
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 43.333,
+          "Bronza": 43.333,
+          "Kumush": 10,
+          "Oltin": 3.333
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 20.152,
+        "r23": 19.74,
+        "r25": 16.791,
+        "r30": 16.512,
+        "r40": 17.89,
+        "r60": 10.924
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 584,
+        "p50": 804,
+        "p90": 1075,
+        "p99": 1214
+      }
+    },
+    {
+      "variant": "C v1.0 standarti (B + mutlaq +8 chegara) — kichik hovuz (tun/yangi start)",
+      "population": 120,
+      "onlineShare": 0.15,
+      "rounds": 60,
+      "ratedBattles": 458,
+      "botBattles": 163,
+      "botShare": 0.151,
+      "poorShare": 0.013,
+      "upsetShare": 0.162,
+      "meanAbsExpectedGap": 0.037,
+      "meanWaitMatchedS": 3.615,
+      "p90WaitMatchedS": 10.218,
+      "recalibrationsPer1000": 0,
+      "cappedPer1000": 6.55,
+      "spearmanByRound": {
+        "r5": null,
+        "r10": 0.775,
+        "r20": 0.764,
+        "r40": 0.857,
+        "r60": 0.911
+      },
+      "meanRankErrorPct": 9.846,
+      "leagues": {
+        "joriy (800/950/1100/1250/1450)": {
+          "Yog‘och": 42.308,
+          "Bronza": 42.308,
+          "Kumush": 7.692,
+          "Oltin": 7.692
+        },
+        "v0.6 (800/1000/1200/1400/1600)": {
+          "Yog‘och": 42.308,
+          "Bronza": 42.308,
+          "Kumush": 7.692,
+          "Oltin": 7.692
+        }
+      },
+      "jumpRankErrorPct": {
+        "r21": 20.476,
+        "r23": 19.512,
+        "r25": 18.214,
+        "r30": 17.475,
+        "r40": 9.783,
+        "r60": 5.952
+      },
+      "jumpPoorShare": 0,
+      "mbPercentiles": {
+        "p10": 504,
+        "p50": 869,
+        "p90": 1188,
+        "p99": 1224
+      }
+    }
+  ]
+}

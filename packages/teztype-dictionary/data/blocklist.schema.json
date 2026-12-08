@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://teztype.uz/schemas/blocklist.schema.json",
+  "title": "TezType qora ro‘yxati (moderatsiya qilingan manba)",
+  "type": "object",
+  "required": ["format", "version", "source", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "teztype-blocklist" },
+    "version": { "const": 1 },
+    "source": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "Manba nomi" },
+        "moderatedBy": { "type": "string", "description": "Kim tasdiqlagan (jamoa/rol, shaxsiy ma’lumotsiz)" },
+        "updatedAt": { "type": "string", "description": "YYYY-MM-DD" },
+        "license": { "type": "string" }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "category", "severity"],
+        "additionalProperties": false,
+        "properties": {
+          "term": { "type": "string", "minLength": 1, "description": "So‘z yoki o‘zak, istalgan apostrof varianti bilan" },
+          "match": { "enum": ["exact", "stem", "substring"], "default": "stem", "description": "stem/substring uchun skelet kamida 3 harf" },
+          "category": { "enum": ["insult", "obscene", "hate", "political", "religious", "violence", "drugs", "other"] },
+          "severity": { "enum": [1, 2, 3], "description": "1 yengil, 2 o‘rta, 3 og‘ir" },
+          "appliesTo": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["kids", "teen", "pro"] },
+            "description": "Berilmasa — barcha yosh guruhlari"
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "allow": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Taqiqlangan o‘zak bilan to‘qnashadigan to‘g‘ri so‘zlar (aniq moslik)"
+    }
+  }
+}

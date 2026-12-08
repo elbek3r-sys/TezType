@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`generateBalancedDeck > qayd etilgan natija (snapshot) 1`] = `
+[
+  [
+    "shodlik",
+    "piyoz",
+    "burgut",
+    "guliston",
+    "varrak",
+  ],
+  [
+    "salomatlik",
+    "qo'qon",
+    "buxoro",
+    "echki",
+    "teatr",
+  ],
+  [
+    "chempion",
+    "singil",
+    "tashabbus",
+    "dengiz",
+    "maymun",
+  ],
+]
+`;
+
+exports[`seedli tasodifiy generator > qayd etilgan qiymat (platformalar orasida bir xilligini qo‘riqlaydi) 1`] = `
+[
+  241,
+  98,
+  939,
+]
+`;

@@ -1,0 +1,54 @@
+# Lokal ishga tushirish: docker compose up --build
+# API: http://localhost:3000  (WebSocket: ws://localhost:3000/ws)
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: teztype
+      POSTGRES_PASSWORD: teztype
+      POSTGRES_DB: teztype
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teztype"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["6379:6379"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: .
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    environment:
+      # Ishga tushishda migratsiya + seed avtomatik (app.ts).
+      DATABASE_URL: postgres://teztype:teztype@postgres:5432/teztype
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-local-dev-secret-change-me-32-bytes!!}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      # Obraz NODE_ENV=production bilan ishlaydi: 1 bu yerda taqiqlangan (config.ts).
+      DEV_EXPOSE_CONSENT_TOKEN: ${DEV_EXPOSE_CONSENT_TOKEN:-0}
+      LOG_LEVEL: info
+      PORT: 3000
+      # /metrics token (bo'sh bo'lsa faqat dev rejimida ochiq)
+      METRICS_TOKEN: ${METRICS_TOKEN:-local-metrics-token}
+      # Proxy ortida: hop soni yoki ishonchli CIDR (masalan 1 yoki 10.0.0.0/8). Default: ishonilmaydi.
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      SHUTDOWN_TIMEOUT_MS: 10000
+      TYPING_EVENTS_RETENTION_DAYS: 30
+    ports: ["3000:3000"]
+    # SIGTERM -> drain -> faol janglar snapshot -> yopilish (main.ts)
+    stop_grace_period: 20s
+
+volumes:
+  pgdata:
+  redisdata:

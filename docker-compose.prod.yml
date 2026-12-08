@@ -1,0 +1,25 @@
+# Production override (namuna):
+#   JWT_SECRET=... METRICS_TOKEN=... POSTGRES_PASSWORD=... \
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Eslatma: real production'da PostgreSQL/Redis boshqariladigan xizmat (O'zbekistonda joylashgan) bo'lishi kerak;
+# bu fayl bitta serverli staging/pilot uchun.
+services:
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD kerak}
+    ports: !reset []
+  redis:
+    ports: !reset []
+  api:
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://teztype:${POSTGRES_PASSWORD}@postgres:5432/teztype
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET kerak (>=32 bayt)}
+      METRICS_TOKEN: ${METRICS_TOKEN:?METRICS_TOKEN kerak}
+      CORS_ORIGIN: ${CORS_ORIGIN:?CORS_ORIGIN kerak}
+      DEV_EXPOSE_CONSENT_TOKEN: "0"
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      DEFAULT_METRICS: "1"
+    restart: unless-stopped
+    deploy:
+      replicas: 1

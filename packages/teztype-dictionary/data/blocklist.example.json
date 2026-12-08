@@ -1,0 +1,16 @@
+{
+  "$schema": "./blocklist.schema.json",
+  "format": "teztype-blocklist",
+  "version": 1,
+  "source": {
+    "name": "NAMUNA — moderatsiya jamoasi to‘ldiradi",
+    "moderatedBy": "moderatsiya jamoasi",
+    "updatedAt": "2026-12-07"
+  },
+  "entries": [
+    { "term": "ahmoq", "match": "stem", "category": "insult", "severity": 1, "note": "namuna" },
+    { "term": "tentak", "match": "stem", "category": "insult", "severity": 1, "note": "namuna" },
+    { "term": "jinni", "match": "stem", "category": "insult", "severity": 1, "appliesTo": ["kids"], "note": "namuna: faqat bolalar rejimida" }
+  ],
+  "allow": []
+}
