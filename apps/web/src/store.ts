@@ -31,11 +31,12 @@ import {
   type UserProfile,
 } from './controller/profiles';
 import { SHELLS, type Shell } from './controller/shells';
-import { addBattleResult, addLessonResult } from './controller/stats';
+import { addBattleResult, addLessonResult, addTestResult, summarizeStats } from './controller/stats';
+import { createTest, DEFAULT_TEST_MODE, testBackspace as testBackspaceOf, testKey as testKeyOf, testResult as testResultOf, testTick as testTickOf, type TestMode, type TestResult, type TestSource, type TestState } from './controller/speedtest';
 import { breakRemainingMs, endPlay, NO_PLAY, notePlay, type PlaySession } from './controller/breaks';
 import { browserStore, safeGet, safeRemove, safeSet, type KeyValueStore } from './controller/storage';
 
-export type Screen = 'onboarding' | 'home' | 'lessons' | 'lesson' | 'words' | 'arena' | 'battle' | 'stats' | 'profile';
+export type Screen = 'onboarding' | 'home' | 'lessons' | 'lesson' | 'test' | 'words' | 'arena' | 'battle' | 'stats' | 'profile';
 
 /** `TezTypeClient` ning store ishlatadigan qismi (testda soxta mijoz). */
 export interface BattleClient {
@@ -94,6 +95,10 @@ export interface AppState {
   screen: Screen;
   drill: DrillState | null;
   drillResult: DrillResult | null;
+  /** Tezlik testi (Monkeytype uslubi). */
+  test: TestState | null;
+  testResult: (TestResult & { pb: boolean; previousBest: number }) | null;
+  testPrefs: { mode: TestMode; source: TestSource };
   local: ArenaMatch | null;
   localVersion: number;
   onlineBattle: OnlineBattle | null;
@@ -116,6 +121,12 @@ export interface AppState {
   startLesson(stage: LessonStage): void;
   lessonKey(key: string, nowMs?: number): void;
   exitLesson(): void;
+
+  startTest(prefs?: Partial<{ mode: TestMode; source: TestSource }>): void;
+  testKey(key: string, nowMs?: number): void;
+  testBackspace(word?: boolean): void;
+  testTick(nowMs?: number): void;
+  exitTest(): void;
 
   startBotBattle(opts: { level: number } | { shadow: true }): void;
   battleKey(key: string, nowMs?: number): void;
@@ -165,6 +176,19 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       if (ms <= 0) return false;
       set({ toast: `Tanaffus: ${Math.ceil(ms / 1000)} soniyadan keyin davom etamiz.` });
       return true;
+    };
+    const finishTest = (t: TestState) => {
+      playEnded();
+      const r = testResultOf(t);
+      if (r.suspicious) {
+        set({ testResult: { ...r, pb: false, previousBest: 0 }, toast: 'Natija gʻayritabiiy tez (≥250 WPM) — saqlanmadi.' });
+        return;
+      }
+      const p = get().profile;
+      if (!p) return;
+      const { stats, pb, previousBest } = addTestResult(p.stats, r, deps.now());
+      set({ testResult: { ...r, pb, previousBest } });
+      setProfile((q) => ({ ...q, stats }));
     };
     const fail = (e: unknown) => {
       const msg = e instanceof ApiError ? (ERROR_TEXT[e.code] ?? e.message) : e instanceof Error ? e.message : 'Nomaʼlum xato.';
@@ -293,6 +317,9 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       screen: boot.ok ? 'home' : 'onboarding',
       drill: null,
       drillResult: null,
+      test: null,
+      testResult: null,
+      testPrefs: { mode: DEFAULT_TEST_MODE, source: 'common' },
       local: null,
       localVersion: 0,
       onlineBattle: null,
@@ -301,7 +328,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       toast: null,
       playSession: NO_PLAY,
 
-      navigate: (screen) => set({ screen }),
+      navigate: (screen) => (screen === 'test' ? get().startTest() : set({ screen })),
       showToast: (toast) => set({ toast }),
 
       createProfile: (shell, nickname) => {
@@ -312,7 +339,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       resetProfile: () => {
         get().disconnect();
         safeRemove(deps.storage, PROFILE_STORAGE_KEY);
-        set({ profile: null, screen: 'onboarding', drill: null, local: null, onlineBattle: null, battleSummary: null, restoreWarnings: [], bootFailure: null });
+        set({ profile: null, screen: 'onboarding', drill: null, test: null, testResult: null, local: null, onlineBattle: null, battleSummary: null, restoreWarnings: [], bootFailure: null });
       },
 
       clearCalibration: () => setProfile(clearCalibrationOf),
@@ -360,6 +387,48 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       },
 
       exitLesson: () => set({ drill: null, drillResult: null, screen: 'lessons' }),
+
+      startTest: (prefs) => {
+        const p = get().profile;
+        if (!p || onBreak()) return;
+        const testPrefs = { ...get().testPrefs, ...prefs };
+        const weakKeys = summarizeStats(p.stats, deps.now()).weakKeys.map((k) => k.key);
+        const test = createTest({ mode: testPrefs.mode, source: testPrefs.source, ageGroup: p.shell, seed: `${p.id}:test:${deps.now()}`, weakKeys });
+        if (testPrefs.source === 'weak' && test.source !== 'weak') set({ toast: 'Zaif harflar uchun hali maʼlumot kam — oddiy soʻzlar berildi.' });
+        set({ test, testResult: null, testPrefs, screen: 'test' });
+      },
+
+      testKey: (key, nowMs) => {
+        const t = get().test;
+        if (!t || t.finishedAtMs !== null) return;
+        const wasStarted = t.startedAtMs !== null;
+        const next = testKeyOf(t, key, nowMs ?? deps.perfNow());
+        if (next === t) return;
+        if (!wasStarted && next.startedAtMs !== null) playStarted();
+        set({ test: next });
+        if (next.finishedAtMs !== null) finishTest(next);
+      },
+
+      testBackspace: (word) => {
+        const t = get().test;
+        if (!t) return;
+        const next = testBackspaceOf(t, word);
+        if (next !== t) set({ test: next });
+      },
+
+      testTick: (nowMs) => {
+        const t = get().test;
+        if (!t) return;
+        const next = testTickOf(t, nowMs ?? deps.perfNow());
+        if (next === t) return;
+        set({ test: next });
+        if (next.finishedAtMs !== null) finishTest(next);
+      },
+
+      exitTest: () => {
+        if (get().test?.startedAtMs != null && get().test?.finishedAtMs === null) playEnded();
+        set({ test: null, testResult: null, screen: 'home' });
+      },
 
       startBotBattle: (opts) => {
         const p = get().profile;

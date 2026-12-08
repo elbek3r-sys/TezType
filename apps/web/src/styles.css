@@ -156,3 +156,46 @@ button.big { padding: 0.7rem 1.3rem; font-size: 1.05rem; }
 .break-card h2 { margin-top: 0; }
 .break-timer { font-size: 2.4rem; font-weight: 700; margin: 0.6rem 0 0; }
 .advanced summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; margin: 0.3rem 0; }
+
+/* --- Tezlik testi, seriya, grafiklar (raqobatchilar tahlili, 2026-12) --- */
+kbd { font-family: ui-monospace, Menlo, monospace; font-size: 0.85em; border: 1px solid #d0d5dd; border-bottom-width: 2px; border-radius: 4px; padding: 0 0.3em; background: #f9fafb; }
+.keys-hint { margin: 0.3rem 0; }
+.layout-warn { margin: 0.5rem 0; }
+.test-modes { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; margin: 0.5rem 0; }
+.test-modes .sep { width: 1px; height: 1.4rem; background: #d0d5dd; margin: 0 0.3rem; }
+.chip { border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.92rem; }
+.chip--on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.test-live { align-items: baseline; }
+.big-num { font-size: 2rem; font-weight: 800; color: var(--accent); min-width: 3ch; }
+.test-words { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 1.5rem; line-height: 2.4rem; display: flex; flex-wrap: wrap; gap: 0 0.7em; max-height: 7.2rem; overflow: hidden; margin: 0.8rem 0; color: #98a2b3; }
+.test-words--kids { font-size: 2rem; line-height: 3rem; max-height: 9rem; }
+.w--bad { text-decoration: underline wavy var(--err); text-underline-offset: 6px; }
+.c--ok { color: var(--ink); }
+.c--err { color: var(--err); }
+.c--extra { color: #991b1b; opacity: 0.75; }
+.c--missed { color: #98a2b3; }
+.c--caret { box-shadow: inset 2px 0 0 var(--accent); animation: caret 1s steps(1) infinite; }
+.c--end { display: inline-block; width: 0.1em; }
+@keyframes caret { 50% { box-shadow: inset 2px 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .c--caret { animation: none; } }
+.pb { font-weight: 700; color: #b45309; background: #fffbeb; padding: 0.4rem 0.7rem; border-radius: 8px; display: inline-block; }
+.chart { margin: 0.8rem 0; }
+.chart svg { width: 100%; height: auto; max-height: 180px; }
+.chart .axis { stroke: #d0d5dd; }
+.chart .tick { font-size: 10px; fill: var(--muted); }
+.chart .net { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.chart .raw { fill: none; stroke: #98a2b3; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.chart .errdot { fill: var(--err); }
+.chart .pt--lesson { fill: var(--ok); }
+.chart .pt--test { fill: var(--accent); }
+.chart .pt--battle { fill: #f59e0b; }
+.legend { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+.legend--net, .legend--test { background: var(--accent); }
+.legend--raw { background: #98a2b3; }
+.legend--err { background: var(--err); }
+.legend--lesson { background: var(--ok); }
+.legend--battle { background: #f59e0b; }
+.streak { display: flex; gap: 1rem; align-items: center; }
+.streak-num { font-size: 2.4rem; font-weight: 800; color: #f59e0b; min-width: 2ch; text-align: center; }
+.streak p { margin: 0.2rem 0 0; }
+button.primary kbd { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.6); }
