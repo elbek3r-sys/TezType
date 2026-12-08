@@ -220,7 +220,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
             arena,
             result: m.result,
             you: b.you,
-            log: buildSessionLog(b.events, b.you, { restoreLimit: b.view.rules.restoreLimit }),
+            log: buildSessionLog(b.events, b.you, { restoreLimit: b.view.rules.restoreLimit, arena: b.view.arena, ageMode: b.view.ageMode }),
             shadowBot: false,
             ...(m.rating ? { rating: m.rating } : {}),
             ...(m.underReview !== undefined ? { underReview: m.underReview } : {}),
