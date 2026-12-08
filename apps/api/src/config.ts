@@ -37,6 +37,16 @@ export interface AppConfig {
   shutdownTimeoutMs: number;
   /** Fon tozalash: typing_events saqlash muddati (kun). 0 — o‘chiq. */
   typingEventsRetentionDays: number;
+  /**
+   * FX-04: ishga tushishda `migrate()` bajarilsinmi. Production standarti `0`: migratsiya alohida
+   * job (`node dist/db/migrate-cli.js`) sifatida bir marta ishlaydi. Dev/test standarti `1`.
+   */
+  migrateOnBoot: boolean;
+  /**
+   * FX-04: ishga tushishda `seed()` bajarilsinmi. Production standarti `0`: aks holda rollback paytida
+   * eski kod `lessons`/`bot_profiles` ni eski qiymatlarga qaytarib yozadi. Seed — `migrate-cli.js --seed`.
+   */
+  seedOnBoot: boolean;
   isProduction: boolean;
 }
 
@@ -66,6 +76,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, overrides: Part
     defaultMetrics: env.DEFAULT_METRICS ? env.DEFAULT_METRICS === '1' : isProd,
     shutdownTimeoutMs: Number(env.SHUTDOWN_TIMEOUT_MS ?? 10_000),
     typingEventsRetentionDays: Number(env.TYPING_EVENTS_RETENTION_DAYS ?? 30),
+    migrateOnBoot: env.MIGRATE_ON_BOOT ? env.MIGRATE_ON_BOOT === '1' : !isProd,
+    seedOnBoot: env.SEED_ON_BOOT ? env.SEED_ON_BOOT === '1' : env.MIGRATE_ON_BOOT ? env.MIGRATE_ON_BOOT === '1' : !isProd,
     isProduction: isProd,
     ...overrides,
   };

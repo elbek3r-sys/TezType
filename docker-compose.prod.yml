@@ -10,9 +10,24 @@ services:
     ports: !reset []
   redis:
     ports: !reset []
-  api:
+  # FX-04: migratsiya + seed faqat shu bir martalik job'da. API instanslari ularni bajarmaydi.
+  migrate:
+    build: .
+    depends_on:
+      postgres: { condition: service_healthy }
     environment:
       NODE_ENV: production
+      DATABASE_URL: postgres://teztype:${POSTGRES_PASSWORD}@postgres:5432/teztype
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET kerak (>=32 bayt)}
+    command: ["node", "dist/db/migrate-cli.js", "--seed"]
+    restart: "no"
+  api:
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    environment:
+      NODE_ENV: production
+      MIGRATE_ON_BOOT: "0"
+      SEED_ON_BOOT: "0"
       DATABASE_URL: postgres://teztype:${POSTGRES_PASSWORD}@postgres:5432/teztype
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET kerak (>=32 bayt)}
       METRICS_TOKEN: ${METRICS_TOKEN:?METRICS_TOKEN kerak}

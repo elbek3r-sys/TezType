@@ -33,7 +33,10 @@ import { Gateway } from './ws/gateway.js';
 export interface BuildOptions {
   config?: Partial<AppConfig>;
   clock?: Clock;
-  /** Ishga tushganda migratsiya va seed (standart: true). */
+  /**
+   * `false` — ishga tushganda migratsiya va seed umuman bajarilmaydi. Aks holda `cfg.migrateOnBoot` /
+   * `cfg.seedOnBoot` hal qiladi (FX-04: production standarti — ikkalasi ham o‘chiq, alohida job).
+   */
   migrate?: boolean;
   /** Fon sikllari (jang, navbat). Testlarda navbatni qo‘lda aylantirish uchun o‘chiriladi. */
   loops?: { battles?: boolean; matchmaking?: boolean; maintenance?: boolean };
@@ -78,8 +81,8 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
   const gateway = new Gateway(ctx);
 
   if (opts.migrate !== false) {
-    await migrate(db);
-    await seed(db);
+    if (cfg.migrateOnBoot) await migrate(db);
+    if (cfg.seedOnBoot) await seed(db);
   }
 
   await http.register(cors, { origin: cfg.corsOrigin });
