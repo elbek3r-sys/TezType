@@ -6,7 +6,7 @@ import { randomBytes } from 'node:crypto';
 import type { ServerMessage } from '@teztype/protocol';
 import type { AppContext } from '../context.js';
 import { cancelMatch } from '../db/maintenance.js';
-import { BattleHost, type BattleSide, type HostHooks, type HostInput, type HostSnapshot, type MatchSpec } from './host.js';
+import { BattleHost, SNAPSHOT_VERSION, type BattleSide, type HostHooks, type HostInput, type HostSnapshot, type MatchSpec } from './host.js';
 
 const SNAPSHOT_TTL_S = 2 * 3600;
 const OWNER_TTL_MS = 15_000;
@@ -215,6 +215,16 @@ export class BattleManager {
       return false;
     }
     const snap = JSON.parse(raw) as HostSnapshot;
+    if (snap?.v !== SNAPSHOT_VERSION) {
+      // FX-07: boshqa format (masalan, reliz almashinuvida eski/yangi kod) — tiklashga urinmaymiz.
+      // Jang bekor qilinadi, reyting o‘zgarmaydi, o‘yinchilarga MATCH_CANCELLED('snapshot_incompatible').
+      ctx.log.warn({ evt: 'battle.snapshot_incompatible', matchId, v: (snap as { v?: unknown } | null)?.v ?? null, expected: SNAPSHOT_VERSION }, 'incompatible battle snapshot; cancelling');
+      await ctx.redis.del(ctx.keys.battle(matchId));
+      await ctx.redis.srem(ctx.keys.activeBattles(), matchId);
+      await cancelMatch(ctx, matchId, 'snapshot_incompatible');
+      await ctx.redis.del(ctx.keys.battleOwner(matchId));
+      return false;
+    }
     const host = BattleHost.fromSnapshot(snap, this.send, this.hooksFor(snap.spec));
     if (host.phase === 'ended') {
       await this.adoptLocal(host);

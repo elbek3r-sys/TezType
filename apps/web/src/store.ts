@@ -231,7 +231,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
           if (m.reason === 'paste') set({ toast: 'Matn joylashtirish (paste) taqiqlangan.' });
           break;
         case 'MATCH_CANCELLED':
-          set({ onlineBattle: null, screen: 'arena', toast: m.reason === 'snapshot_lost' ? 'Jang bekor qilindi, reytingingiz saqlandi.' : 'Jang bekor qilindi.' });
+          set({ onlineBattle: null, screen: 'arena', toast: m.reason === 'snapshot_lost' || m.reason === 'snapshot_incompatible' ? 'Jang bekor qilindi, reytingingiz saqlandi.' : 'Jang bekor qilindi.' });
           break;
         case 'ERROR':
           set({ toast: ERROR_TEXT[m.code] ?? m.message, online: { ...s.online, queued: m.code === 'kids_public_locked' ? false : s.online.queued, message: m.message } });
