@@ -91,6 +91,12 @@ export interface BuildSessionLogOptions {
   maxIntervalMs?: number;
   /** Bir jangda tiklanadigan qatlamlar chegarasi (core `restoreLimit`, standart 4). */
   restoreLimit?: number;
+  /**
+   * Hodisalarda `SESSION_START` bo‘lmasa (onlayn jang: mijoz oqimga keyin qo‘shiladi) — arena va
+   * yosh rejimi shu yerdan olinadi (FX-09). `SESSION_START` bo‘lsa, u ustun.
+   */
+  arena?: ArenaType;
+  ageMode?: AgeMode;
 }
 
 /** Hodisalar oqimidan `playerId` uchun sessiya logini quradi. Hodisalar `seq` tartibida bo‘lishi kerak. */
@@ -100,8 +106,8 @@ export function buildSessionLog(events: readonly TypingEvent[], playerId: Player
     version: SESSION_LOG_VERSION,
     matchId: events[0]?.matchId ?? '',
     playerId,
-    arena: null,
-    ageMode: null,
+    arena: opts.arena ?? null,
+    ageMode: opts.ageMode ?? null,
     firstKeyAtMs: null,
     lastKeyAtMs: null,
     keystrokes: 0,
