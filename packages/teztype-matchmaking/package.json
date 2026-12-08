@@ -1,0 +1,20 @@
+{
+  "name": "@teztype/matchmaking",
+  "version": "0.1.0",
+  "description": "TezType: Glicko-2 + Mahorat Bahosi (MB) asosidagi juftlashtirish, himoya, sifat nazorati va liga tizimi. Sof TypeScript, I/O siz.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "src", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": { "typescript": "^5.6.0", "vitest": "^2.1.0" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}

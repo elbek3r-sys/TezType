@@ -1,0 +1,11 @@
+{
+  "format": "teztype-lexicon",
+  "version": 1,
+  "source": "namuna",
+  "count": 3,
+  "entries": [
+    { "word": "kitob", "tags": ["maktab"], "ageGroup": "kids", "curated": true },
+    { "word": "o'qituvchi", "tags": ["kasblar", "maktab"], "ageGroup": "kids", "curated": true },
+    { "word": "algoritm", "tags": ["texnologiya"], "ageGroup": "teen", "curated": false, "difficulty": "hard" }
+  ]
+}
