@@ -13,7 +13,8 @@ RUN npm ci
 COPY packages packages
 COPY apps/api apps/api
 COPY tools tools
-RUN npm run build && npm prune --omit=dev
+# Faqat API va uning paketlari (apps/web obrazga kirmaydi).
+RUN npm run build:api && npm prune --omit=dev
 
 FROM node:22-alpine
 ENV NODE_ENV=production
