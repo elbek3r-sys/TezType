@@ -14,6 +14,7 @@
   ],
   "scripts": {
     "build": "npm run build -w @teztype/core -w @teztype/dictionary -w @teztype/matchmaking && npm run build -w @teztype/bot-ai -w @teztype/protocol && npm run build -w @teztype/api && npm run build -w @teztype/web",
+    "build:api": "npm run build -w @teztype/core -w @teztype/dictionary -w @teztype/matchmaking && npm run build -w @teztype/bot-ai -w @teztype/protocol && npm run build -w @teztype/api",
     "test": "npm test --workspaces --if-present",
     "test:api": "npm test -w @teztype/api",
     "typecheck": "npm run typecheck --workspaces --if-present",
