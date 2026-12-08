@@ -30,7 +30,8 @@ services:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
     environment:
-      # Ishga tushishda migratsiya + seed avtomatik (app.ts).
+      # Dev: ishga tushishda migratsiya + seed avtomatik (MIGRATE_ON_BOOT, standart dev da 1).
+      # Production: docker-compose.prod.yml dagi alohida `migrate` job (FX-04).
       DATABASE_URL: postgres://teztype:teztype@postgres:5432/teztype
       REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET:-local-dev-secret-change-me-32-bytes!!}
