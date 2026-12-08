@@ -10,6 +10,7 @@ import { BattleManager } from './battle/manager.js';
 import { ResultService } from './battle/results.js';
 import { systemClock, type Clock } from './clock.js';
 import { loadConfig, type AppConfig } from './config.js';
+import { FeatureFlags } from './flags.js';
 import type { AppContext } from './context.js';
 import { migrate } from './db/migrate.js';
 import { createPool } from './db/pool.js';
@@ -25,7 +26,7 @@ import { MatchmakingService } from './matchmaking/service.js';
 import { createMetrics } from './obs/metrics.js';
 import { Maintenance } from './db/maintenance.js';
 import { Bus } from './redis/bus.js';
-import { createRedis } from './redis/client.js';
+import { createRedis, watchRedisErrors } from './redis/client.js';
 import { RedisKeys } from './redis/keys.js';
 import { RateLimiter, rateRules } from './redis/rateLimit.js';
 import { Gateway } from './ws/gateway.js';
@@ -33,7 +34,7 @@ import { Gateway } from './ws/gateway.js';
 export interface BuildOptions {
   config?: Partial<AppConfig>;
   clock?: Clock;
-  /** Ishga tushganda migratsiya va seed (standart: true). */
+  /** Ishga tushganda migratsiya va seed (standart: `cfg.migrateOnBoot`, ya’ni `MIGRATE_ON_BOOT`). */
   migrate?: boolean;
   /** Fon sikllari (jang, navbat). Testlarda navbatni qo‘lda aylantirish uchun o‘chiriladi. */
   loops?: { battles?: boolean; matchmaking?: boolean; maintenance?: boolean };
@@ -68,6 +69,15 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
   const clock = opts.clock ?? systemClock;
 
   const ctx = { cfg, db, redis, redisSub, keys, clock, log: http.log, metrics: createMetrics({ defaultMetrics: cfg.defaultMetrics }) } as AppContext;
+  ctx.flags = new FeatureFlags(redis, keys, { ...cfg.flagDefaults, registration_kids: cfg.registrationKidsEnabled }, (name, value) =>
+    http.log.warn({ evt: 'flag.changed', flag: name, value }, `feature flag ${name} = ${value ? 1 : 0}`),
+  );
+  for (const [r, client] of [[redis, 'main'], [redisSub, 'sub']] as const) {
+    watchRedisErrors(r, client, (err, first) => {
+      ctx.metrics.redisErrors.inc({ client });
+      if (first) http.log.warn({ evt: 'redis.error', client, err: err.message }, 'redis connection error');
+    });
+  }
   ctx.bus = new Bus(redis, redisSub, keys);
   ctx.rate = new RateLimiter(redis, keys, clock);
   ctx.rules = rateRules(cfg.rateLimitScale);
@@ -77,7 +87,7 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
   ctx.mm = new MatchmakingService(ctx);
   const gateway = new Gateway(ctx);
 
-  if (opts.migrate !== false) {
+  if (opts.migrate ?? cfg.migrateOnBoot) {
     await migrate(db);
     await seed(db);
   }
@@ -93,6 +103,19 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
     if (e.statusCode && e.statusCode < 500) return reply.code(e.statusCode).send({ error: 'bad_request', message: e.message });
     http.log.error({ err }, 'request failed');
     return reply.code(500).send({ error: 'internal', message: 'Server xatosi.' });
+  });
+
+  // Xavfsizlik sarlavhalari: API faqat JSON qaytaradi — brauzer uni sahifa sifatida ko‘rsatmasin,
+  // iframe ga joylanmasin, token/shaxsiy javoblar keshlanmasin.
+  http.addHook('onSend', async (_req, reply, payload) => {
+    reply.header('x-content-type-options', 'nosniff');
+    reply.header('x-frame-options', 'DENY');
+    reply.header('referrer-policy', 'no-referrer');
+    reply.header('content-security-policy', "default-src 'none'; frame-ancestors 'none'");
+    reply.header('cross-origin-resource-policy', 'same-site');
+    if (!reply.hasHeader('cache-control')) reply.header('cache-control', 'no-store');
+    if (cfg.isProduction) reply.header('strict-transport-security', 'max-age=31536000; includeSubDomains');
+    return payload;
   });
 
   // REST metrikalari (marshrut shabloni bo‘yicha — kardinallik past).
@@ -150,6 +173,9 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
   moderationRoutes(http, ctx);
   friendRoutes(http, ctx);
 
+  await ctx.flags.refresh().catch((err) => http.log.warn({ err, evt: 'flag.refresh_failed' }, 'feature flags: using env defaults'));
+  ctx.flags.start();
+
   const maintenance = new Maintenance(ctx);
   if (opts.loops?.battles !== false) {
     // Oldingi ishga tushirishdan qolgan janglar: snapshot bo‘lsa — tiklanadi, bo‘lmasa — bekor qilinadi.
@@ -170,6 +196,7 @@ export async function buildApp(opts: BuildOptions = {}): Promise<App> {
     async close() {
       draining = true;
       maintenance.stop();
+      ctx.flags.stop();
       gateway.closeAll();
       await ctx.mm.stop();
       await ctx.battles.stop();

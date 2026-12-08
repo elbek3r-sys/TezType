@@ -9,7 +9,7 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { EMOTES } from '@teztype/protocol';
 import type { AppContext } from '../context.js';
-import { HttpError, parse, rateLimit, requireUser } from './common.js';
+import { HttpError, parse, rateLimit, requireUser, requireUuid } from './common.js';
 
 const ReportBody = z.object({
   targetId: z.string().uuid(),
@@ -73,7 +73,7 @@ export function moderationRoutes(app: FastifyInstance, ctx: AppContext): void {
     const b = parse(Review, req.body);
     const r = await ctx.db.query<{ target_id: string }>(
       `UPDATE reports SET status = $2, resolved_by = $3, resolved_at = now() WHERE id = $1 AND status = 'open' RETURNING target_id`,
-      [req.params.id, b.status, admin.id],
+      [requireUuid(req.params.id, 'Shikoyat'), b.status, admin.id],
     );
     if (!r.rows[0]) throw new HttpError(404, 'not_found', 'Shikoyat topilmadi.');
     const target = r.rows[0].target_id;
@@ -103,7 +103,7 @@ export function moderationRoutes(app: FastifyInstance, ctx: AppContext): void {
     const b = parse(Review, req.body);
     const r = await ctx.db.query<{ user_id: string }>(
       `UPDATE anticheat_flags SET status = $2, reviewed_by = $3, reviewed_at = now() WHERE id = $1 AND status = 'open' RETURNING user_id`,
-      [req.params.id, b.status, admin.id],
+      [requireUuid(req.params.id, 'Belgi'), b.status, admin.id],
     );
     if (!r.rows[0]) throw new HttpError(404, 'not_found', 'Belgi topilmadi.');
     const userId = r.rows[0].user_id;
@@ -111,7 +111,7 @@ export function moderationRoutes(app: FastifyInstance, ctx: AppContext): void {
       await ctx.db.query(`UPDATE users SET flagged = true, restricted_until = now() + interval '30 days' WHERE id = $1`, [userId]);
     } else {
       await ctx.db.query(
-        `UPDATE users SET flagged = false, flagged_at = NULL WHERE id = $1
+        `UPDATE users SET flagged = false, flagged_at = NULL, review_until = NULL WHERE id = $1
            AND NOT EXISTS (SELECT 1 FROM anticheat_flags WHERE user_id = $1 AND status IN ('open', 'upheld'))`,
         [userId],
       );

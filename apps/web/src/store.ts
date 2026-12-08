@@ -13,7 +13,7 @@ import { buildSessionLog, type CalibrationOutcome, type PlayerTypingMetrics, typ
 import type { BattleResult, Mode, PlayerSummary } from '@teztype/core';
 import type { LessonStage } from '@teztype/dictionary';
 import { TezTypeClient, type ClientMessage, type RatingChange, type ServerMessage, type ServerMessageOf } from '@teztype/protocol';
-import { ApiClient, ApiError, ERROR_TEXT, wsUrl, type Fetch, type MeResponse, type RoomInfo } from './controller/api';
+import { ApiClient, ApiError, ERROR_TEXT, apiUrlProblem, wsUrl, type Fetch, type MeResponse, type RoomInfo } from './controller/api';
 import { ArenaMatch } from './controller/arena';
 import { createDrill, drillKey, drillResult, type DrillResult, type DrillState } from './controller/drill';
 import { applyEvents, snapshotOnlineBattle, startOnlineBattle, type OnlineBattle } from './controller/online';
@@ -32,6 +32,7 @@ import {
 } from './controller/profiles';
 import { SHELLS, type Shell } from './controller/shells';
 import { addBattleResult, addLessonResult } from './controller/stats';
+import { breakRemainingMs, endPlay, NO_PLAY, notePlay, type PlaySession } from './controller/breaks';
 import { browserStore, safeGet, safeRemove, safeSet, type KeyValueStore } from './controller/storage';
 
 export type Screen = 'onboarding' | 'home' | 'lessons' | 'lesson' | 'words' | 'arena' | 'battle' | 'stats' | 'profile';
@@ -99,6 +100,8 @@ export interface AppState {
   battleSummary: BattleSummary | null;
   online: OnlineState;
   toast: string | null;
+  /** Bolalar qobig‘ida uzluksiz o‘yin hisobi va tanaffus (FX-10). */
+  playSession: PlaySession;
 
   navigate(screen: Screen): void;
   showToast(msg: string | null): void;
@@ -148,6 +151,21 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       const p = get().profile;
       if (p) set({ profile: f(p) });
     };
+    /** FX-10: faqat bolalar qobig‘ida uzluksiz o‘yin hisoblanadi. */
+    const isKids = () => get().profile?.shell === 'kids';
+    const playStarted = () => {
+      if (isKids()) set((s) => ({ playSession: notePlay(s.playSession, deps.now()) }));
+    };
+    const playEnded = () => {
+      if (isKids()) set((s) => ({ playSession: endPlay(s.playSession, deps.now()) }));
+    };
+    /** Tanaffus paytida yangi jang/dars boshlanmaydi. `true` — bloklandi. */
+    const onBreak = () => {
+      const ms = breakRemainingMs(get().playSession, deps.now());
+      if (ms <= 0) return false;
+      set({ toast: `Tanaffus: ${Math.ceil(ms / 1000)} soniyadan keyin davom etamiz.` });
+      return true;
+    };
     const fail = (e: unknown) => {
       const msg = e instanceof ApiError ? (ERROR_TEXT[e.code] ?? e.message) : e instanceof Error ? e.message : 'Nomaʼlum xato.';
       set((s) => ({ toast: msg, online: { ...s.online, message: msg } }));
@@ -178,6 +196,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
           calibration: { progress: calibrationProgress(p.calibration), metrics: rec.metrics, outcome: rec.outcome },
         },
       });
+      playEnded();
     };
 
     const checkLocalEnd = () => {
@@ -202,6 +221,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
           set({ online: { ...s.online, pingWarning: m.warning } });
           break;
         case 'BATTLE_START':
+          playStarted();
           set({ onlineBattle: startOnlineBattle(m.matchId, m.you, m.view, m.battleNow, deps.perfNow()), local: null, screen: 'battle', battleSummary: null, online: { ...s.online, pendingMatch: null } });
           break;
         case 'BATTLE_SNAPSHOT':
@@ -220,7 +240,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
             arena,
             result: m.result,
             you: b.you,
-            log: buildSessionLog(b.events, b.you, { restoreLimit: b.view.rules.restoreLimit }),
+            log: buildSessionLog(b.events, b.you, { restoreLimit: b.view.rules.restoreLimit, arena: b.view.arena, ageMode: b.view.ageMode }),
             shadowBot: false,
             ...(m.rating ? { rating: m.rating } : {}),
             ...(m.underReview !== undefined ? { underReview: m.underReview } : {}),
@@ -231,10 +251,10 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
           if (m.reason === 'paste') set({ toast: 'Matn joylashtirish (paste) taqiqlangan.' });
           break;
         case 'MATCH_CANCELLED':
-          set({ onlineBattle: null, screen: 'arena', toast: m.reason === 'snapshot_lost' ? 'Jang bekor qilindi, reytingingiz saqlandi.' : 'Jang bekor qilindi.' });
+          set({ onlineBattle: null, screen: 'arena', toast: m.reason === 'snapshot_lost' || m.reason === 'snapshot_incompatible' ? 'Jang bekor qilindi, reytingingiz saqlandi.' : 'Jang bekor qilindi.' });
           break;
         case 'ERROR':
-          set({ toast: ERROR_TEXT[m.code] ?? m.message, online: { ...s.online, queued: m.code === 'kids_public_locked' ? false : s.online.queued, message: m.message } });
+          set({ toast: ERROR_TEXT[m.code] ?? m.message, online: { ...s.online, queued: m.code === 'kids_public_locked' || m.code === 'arena_closed' ? false : s.online.queued, message: m.message } });
           break;
         default:
           break;
@@ -279,6 +299,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       battleSummary: null,
       online: INITIAL_ONLINE,
       toast: null,
+      playSession: NO_PLAY,
 
       navigate: (screen) => set({ screen }),
       showToast: (toast) => set({ toast }),
@@ -304,19 +325,24 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
 
       exportProfile: () => {
         const p = get().profile;
-        return p ? serialize(p, deps.now()) : null;
+        // Sessiya tokeni eksport faylga yozilmaydi: fayl ulashilsa hisob egallab olinmasin.
+        return p ? serialize({ ...p, account: null }, deps.now()) : null;
       },
 
       importProfile: (raw) => {
         const r = restore(raw);
         if (!r.ok) return { ok: false, message: r.reason === 'invalid_json' ? 'JSON buzilgan.' : 'Bu TezType profili emas yoki versiyasi mos emas.' };
-        set({ profile: r.profile, restoreWarnings: r.warnings, screen: 'home' });
+        // Begona fayldagi token/server manzili qabul qilinmaydi — qayta kirish kerak.
+        const keepUrl = get().profile?.settings.apiUrl || deps.defaultApiUrl || '';
+        get().disconnect();
+        set({ profile: { ...r.profile, account: null, settings: { ...r.profile.settings, apiUrl: keepUrl } }, restoreWarnings: r.warnings, screen: 'home' });
         return { ok: true, message: r.warnings.length ? `Profil tiklandi (${r.warnings.length} ta ogohlantirish).` : 'Profil tiklandi.' };
       },
 
       startLesson: (stage) => {
         const p = get().profile;
-        if (!p) return;
+        if (!p || onBreak()) return;
+        playStarted();
         set({ drill: createDrill(stage, { seed: `${p.id}:${stage}:${deps.now()}`, ageGroup: p.shell }), drillResult: null, screen: 'lesson' });
       },
 
@@ -328,6 +354,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
         if (next.finishedAtMs === null) return set({ drill: next });
         const r = drillResult(next);
         set({ drill: next, drillResult: r });
+        playEnded();
         if (!r.suspicious) setProfile((p) => updateLesson({ ...p, stats: addLessonResult(p.stats, r, deps.now()) }, next.stage, r));
         else set({ toast: 'Natija gʻayritabiiy tez (≥250 WPM) — saqlanmadi.' });
       },
@@ -337,6 +364,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       startBotBattle: (opts) => {
         const p = get().profile;
         if (!p || p.lifeWords.length !== 5) return set({ toast: 'Avval 5 ta jon soʻzini tanlang.', screen: 'words' });
+        if (onBreak()) return;
         const ageMode = SHELLS[p.shell].ageMode;
         const seed = `${p.id}:${deps.now()}`;
         let bot: ConstructorParameters<typeof ArenaMatch>[0]['bot'];
@@ -349,6 +377,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
         }
         try {
           const m = new ArenaMatch({ matchId: `local_${deps.now().toString(36)}`, playerId: p.id, playerWords: p.lifeWords, ageMode, nowMs: deps.perfNow(), bot });
+          playStarted();
           set({ local: m, localVersion: m.version, onlineBattle: null, battleSummary: null, screen: 'battle' });
         } catch (e) {
           fail(e);
@@ -415,6 +444,8 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       closeSummary: () => set({ battleSummary: null, local: null, onlineBattle: null, screen: 'arena' }),
 
       connect: async ({ apiUrl, login, password }) => {
+        const bad = apiUrlProblem(apiUrl);
+        if (bad) return set((s) => ({ online: { ...s.online, status: 'error', message: bad } }));
         set((s) => ({ online: { ...s.online, status: 'connecting', message: null } }));
         try {
           const r = await new ApiClient(apiUrl, null, deps.fetch).login(login, password);
@@ -428,6 +459,8 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       registerAndConnect: async ({ apiUrl, nickname, password, parentEmail }) => {
         const p = get().profile;
         if (!p) return;
+        const bad = apiUrlProblem(apiUrl);
+        if (bad) return set((s) => ({ online: { ...s.online, status: 'error', message: bad } }));
         set((s) => ({ online: { ...s.online, status: 'connecting', message: null } }));
         try {
           const r = await new ApiClient(apiUrl, null, deps.fetch).register({ password, ageGroup: p.shell, ...(p.shell === 'kids' ? { parentEmail: parentEmail ?? '' } : { nickname: nickname ?? p.nickname }) });
@@ -451,7 +484,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       },
 
       joinQueue: () => {
-        if (!client) return;
+        if (!client || onBreak()) return;
         client.send({ type: 'QUEUE_JOIN', arena: 'public' });
         set((s) => ({ online: { ...s.online, queued: true, botOffer: null } }));
       },
@@ -461,7 +494,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       },
       acceptBotOffer: () => {
         const offer = get().online.botOffer;
-        if (!client || !offer) return;
+        if (!client || !offer || onBreak()) return;
         client.send({ type: 'BOT_BATTLE', level: offer.level });
         set((s) => ({ online: { ...s.online, botOffer: null } }));
       },
@@ -495,7 +528,7 @@ export function createAppStore(deps: AppDeps): StoreApi<AppState> {
       },
       challenge: async (opponentId) => {
         const room = get().online.room;
-        if (!room) return;
+        if (!room || onBreak()) return;
         try {
           await api(get().profile).startRoomBattle(room.id, opponentId);
         } catch (e) {

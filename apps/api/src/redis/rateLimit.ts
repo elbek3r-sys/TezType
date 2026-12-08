@@ -30,6 +30,10 @@ export const RATE_RULES = {
   rest: { bucket: 'rest', limit: 120, windowMs: 60_000 },
   /** Ro‘yxatdan o‘tish/kirish: IP bo‘yicha 10/daqiqa (parol tanlash hujumi) */
   auth: { bucket: 'auth', limit: 10, windowMs: 60_000 },
+  /** Kirish: bitta login bo‘yicha 10 ta / 15 daqiqa — ko‘p IP dan bitta hisobga parol tanlashni to‘xtatadi. */
+  loginAccount: { bucket: 'login', limit: 10, windowMs: 15 * 60_000 },
+  /** Xonaga qo‘shilish: foydalanuvchi bo‘yicha 20 ta / 10 daqiqa (6 belgili kodni tanlab topishga qarshi). */
+  roomJoin: { bucket: 'roomjoin', limit: 20, windowMs: 10 * 60_000 },
   /** WS xabarlari: foydalanuvchi bo‘yicha 40/sekund (50–100 ms paketlar ≈ 10–20/s) */
   wsMessages: { bucket: 'wsmsg', limit: 40, windowMs: 1000 },
   /** WS ulanish (upgrade): IP bo‘yicha 30/daqiqa (ulanish bo‘roni, HELLO tanlash) */

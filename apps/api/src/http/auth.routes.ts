@@ -7,6 +7,13 @@ import { randomBytes } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { hashPassword, verifyPassword } from '../auth/password.js';
+
+/**
+ * Mavjud bo‘lmagan login uchun ham scrypt hisoblanadi — javob vaqtidan hisob borligini
+ * bilib bo‘lmasin (foydalanuvchi sanash hujumi).
+ */
+let dummyHash: Promise<string> | null = null;
+const getDummyHash = () => (dummyHash ??= hashPassword('teztype-dummy-password'));
 import type { AppContext } from '../context.js';
 import { tx } from '../db/pool.js';
 import { generateKidNickname, nicknameProblem } from '../domain/nickname.js';
@@ -65,7 +72,8 @@ export async function createConsentRequest(ctx: AppContext, childId: string, par
     parentEmail,
     ctx.clock.now() + CONSENT_TTL_MS,
   ]);
-  // Production: bu yerda email yuboriladi (pochta xizmati ulanmagan). Token logga yozilmaydi.
+  // FX-06: pochta xizmati hali ulanmagan — xat YUBORILMAYDI. Mailer qo‘shilganda shu yerda yuboriladi
+  // va `consent_requests.sent_at` yoziladi. Token logga yozilmaydi.
   ctx.log.info({ childId }, 'parent consent requested');
   return token;
 }
@@ -77,6 +85,13 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext): void {
     if (b.ageGroup !== 'pro' && b.role !== 'student') throw new HttpError(400, 'bad_role', 'Oʻqituvchi va ota-ona hisoblari faqat kattalar uchun.');
     if (b.role !== 'student' && !b.email) throw new HttpError(400, 'email_required', 'Oʻqituvchi/ota-ona uchun email kerak.');
     if (b.ageGroup === 'kids') {
+      if (!ctx.flags.get('registration_kids')) {
+        throw new HttpError(
+          403,
+          'kids_registration_closed',
+          '6–12 yosh uchun onlayn roʻyxatdan oʻtish hozircha yopiq. Darslar va Bot Arena hisobsiz ishlaydi. Hisobni ota-onangiz oʻz hisobidan yoki oʻqituvchingiz sinf orqali ochishi mumkin.',
+        );
+      }
       if (!b.parentEmail) throw new HttpError(400, 'parent_email_required', '13 yoshgacha roʻyxatdan oʻtish ota-ona tasdigʻi bilan: ota-ona emailini kiriting.');
       // Bolalardan shaxsiy email va taxallus so‘ralmaydi (hujjat 7.2).
       const user = await createUser(ctx, { password: b.password, ageGroup: 'kids', role: 'student', status: 'pending_parent', parentEmail: b.parentEmail });
@@ -85,7 +100,8 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext): void {
       return {
         user: publicUser(user),
         status: 'pending_parent',
-        message: 'Ota-onangizga tasdiqlash havolasi yuborildi. Tasdiqlangach kirishingiz mumkin.',
+        // FX-06: pochta xizmati yo‘q — «xat yuborildi» deb aldamaymiz.
+        message: 'Soʻrov qabul qilindi. Ota-onangiz tasdiqlashi uchun oʻqituvchingiz yoki administrator bilan bogʻlaning.',
         ...(ctx.cfg.devExposeConsentToken ? { devConsentToken: token } : {}),
       };
     }
@@ -100,8 +116,10 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext): void {
   app.post('/auth/login', async (req, reply) => {
     await rateLimit(ctx, ctx.rules.auth, req.ip, reply);
     const b = parse(LoginBody, req.body);
+    await rateLimit(ctx, ctx.rules.loginAccount, b.login.trim().toLowerCase(), reply);
     const user = await findUserByLogin(ctx.db, b.login);
-    if (!user || !(await verifyPassword(b.password, user.password_hash))) throw new HttpError(401, 'bad_credentials', 'Login yoki parol notoʻgʻri.');
+    const ok = await verifyPassword(b.password, user?.password_hash ?? (await getDummyHash()));
+    if (!user || !ok) throw new HttpError(401, 'bad_credentials', 'Login yoki parol notoʻgʻri.');
     if (user.status === 'pending_parent') throw new HttpError(403, 'parent_approval_pending', 'Ota-ona tasdigʻi kutilmoqda.');
     if (user.status === 'suspended') throw new HttpError(403, 'suspended', 'Hisob toʻxtatilgan.');
     return { user: publicUser(user), token: await ctx.tokens.sign({ sub: user.id, role: user.role, ageGroup: user.age_group }) };

@@ -124,6 +124,8 @@ export class Gateway {
         }
         if (msg.nonce.startsWith('m:')) {
           const matchId = msg.nonce.split(':')[1]!;
+          // Faqat o‘z jangiga: begona matchId bilan boshqa jang hostini uyg‘otib/olib bo‘lmasin.
+          if (!matchId || (conn.matchId ?? (await this.ctx.battles.activeMatchOf(userId))) !== matchId) return;
           await this.ctx.battles.route(matchId, { kind: 'pong', userId, nonce: msg.nonce, recvWall: this.ctx.clock.now() });
         }
         return;

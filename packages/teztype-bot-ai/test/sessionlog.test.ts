@@ -113,3 +113,15 @@ describe('buildSessionLog', () => {
     expect(log.restore.layersRestored).toBe(1);
   });
 });
+
+describe('FX-09: onlayn jang logida arena va ageMode', () => {
+  it('SESSION_START bo‘lmasa — opts dan olinadi; bo‘lsa — u ustun', () => {
+    const { events } = play(keys('kitob', 100, 150));
+    const online = events.filter((e) => e.type !== 'SESSION_START');
+    const a = buildSessionLog(online, 'u', { arena: 'friends', ageMode: 'kids' });
+    expect([a.arena, a.ageMode]).toEqual(['friends', 'kids']);
+    expect(buildSessionLog(online, 'u').arena).toBeNull();
+    const b = buildSessionLog(events, 'u', { arena: 'friends', ageMode: 'kids' });
+    expect([b.arena, b.ageMode]).toEqual(['bot', 'standard']);
+  });
+});

@@ -1,4 +1,6 @@
 /** Muhit o‘zgaruvchilari → typed config. */
+
+import { flagsFromEnv, type Flags } from './flags.js';
 export interface AppConfig {
   port: number;
   host: string;
@@ -37,6 +39,16 @@ export interface AppConfig {
   shutdownTimeoutMs: number;
   /** Fon tozalash: typing_events saqlash muddati (kun). 0 — o‘chiq. */
   typingEventsRetentionDays: number;
+  /** Ishga tushishda migratsiya + seed (FX-04). `MIGRATE_ON_BOOT`, standart: dev da 1, production da 0. */
+  migrateOnBoot: boolean;
+  /**
+   * FX-06: bolalarning o‘zi ro‘yxatdan o‘tishi (ota-ona emaili bilan). Pochta xizmati ulanmaguncha
+   * production’da yopiq (`REGISTRATION_KIDS_ENABLED`, standart: dev 1, production 0). Ota-ona o‘z
+   * hisobidan bola hisobini ochishi (`POST /parent/children`) bunga bog‘liq emas.
+   */
+  registrationKidsEnabled: boolean;
+  /** FX-11: feature flag’larning env standarti (Redis `cfg:*` ustidan yozadi). */
+  flagDefaults: Flags;
   isProduction: boolean;
 }
 
@@ -65,6 +77,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, overrides: Part
     metricsToken: env.METRICS_TOKEN ?? '',
     defaultMetrics: env.DEFAULT_METRICS ? env.DEFAULT_METRICS === '1' : isProd,
     shutdownTimeoutMs: Number(env.SHUTDOWN_TIMEOUT_MS ?? 10_000),
+    migrateOnBoot: env.MIGRATE_ON_BOOT ? env.MIGRATE_ON_BOOT === '1' : !isProd,
+    registrationKidsEnabled: env.REGISTRATION_KIDS_ENABLED ? env.REGISTRATION_KIDS_ENABLED === '1' : !isProd,
+    flagDefaults: flagsFromEnv(env, !isProd),
     typingEventsRetentionDays: Number(env.TYPING_EVENTS_RETENTION_DAYS ?? 30),
     isProduction: isProd,
     ...overrides,

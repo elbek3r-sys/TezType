@@ -64,6 +64,15 @@ export interface AntiCheatConfig {
    */
   pasteBurstKeys: number;
   pasteBurstIntervalMs: number;
+  /**
+   * AC-F2 (auto-repeat): bir xil tugma ketma-ket shuncha marta, har oraliq ≤ `autoRepeatIntervalMs`
+   * bo‘lsa — bu tugmani bosib turish (OS auto-repeat). Bunday tugmalar rad etiladi, lekin flag
+   * berilmaydi va tahlil logiga yozilmaydi.
+   */
+  autoRepeatRun: number;
+  autoRepeatIntervalMs: number;
+  /** AC-F3: 10 s oyna yopilmagan (qisqa log) zaxira `wpm_250` yo‘li uchun minimal davomiylik, ms. */
+  minFallbackSpanMs: number;
 }
 
 export const DEFAULT_ANTICHEAT: AntiCheatConfig = {
@@ -81,7 +90,25 @@ export const DEFAULT_ANTICHEAT: AntiCheatConfig = {
   hardMaxKeysPerSecond: 30,
   pasteBurstKeys: 4,
   pasteBurstIntervalMs: 3,
+  autoRepeatRun: 5,
+  autoRepeatIntervalMs: 45,
+  minFallbackSpanMs: 5_000,
 };
+
+/** AC-F2: bir xil tugmalar ketma-ketligi holati (o‘yinchi bo‘yicha, paketlar orasida saqlanadi). */
+export interface RepeatRun {
+  key: string;
+  t: number;
+  n: number;
+}
+
+/** Keyingi tugmani hisobga oladi; `true` — auto-repeat (rad etilsin). */
+export function isAutoRepeat(run: RepeatRun, key: string, t: number, cfg: Pick<AntiCheatConfig, 'autoRepeatRun' | 'autoRepeatIntervalMs'> = DEFAULT_ANTICHEAT): boolean {
+  run.n = key === run.key && t - run.t >= 0 && t - run.t <= cfg.autoRepeatIntervalMs ? run.n + 1 : 1;
+  run.key = key;
+  run.t = t;
+  return run.n >= cfg.autoRepeatRun;
+}
 
 /** Paket ichidagi paste-burst: `minKeys` ketma-ket tugma, har oraliq < `maxIntervalMs`. */
 export function hasPasteBurst(clientTs: readonly number[], cfg: Pick<AntiCheatConfig, 'pasteBurstKeys' | 'pasteBurstIntervalMs'> = DEFAULT_ANTICHEAT): boolean {
@@ -171,7 +198,7 @@ export function analyzeKeystrokes(log: KeystrokeLog, cfg: AntiCheatConfig = DEFA
 
   const reasons: CheatReason[] = [];
   const windowCovered = t.length > 1 && t[t.length - 1]! - t[0]! >= cfg.wpmWindowMs;
-  if ((windowCovered && peakWpm !== null && peakWpm >= cfg.maxHumanWpm) || (!windowCovered && t.length >= cfg.minKeysForRhythm && activeWpm !== null && activeWpm >= cfg.maxHumanWpm)) {
+  if ((windowCovered && peakWpm !== null && peakWpm >= cfg.maxHumanWpm) || (!windowCovered && t.length >= cfg.minKeysForRhythm && t[t.length - 1]! - t[0]! >= cfg.minFallbackSpanMs && activeWpm !== null && activeWpm >= cfg.maxHumanWpm)) {
     reasons.push('wpm_250');
   }
   if (t.length >= cfg.minKeysForRhythm && cv !== null && cv < cfg.minCv) reasons.push('uniform_rhythm');

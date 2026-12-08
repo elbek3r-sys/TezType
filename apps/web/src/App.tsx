@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { BreakOverlay } from './components/BreakOverlay';
 import { SHELLS } from './controller/shells';
 import { Arena } from './screens/Arena';
 import { Battle } from './screens/Battle';
@@ -62,11 +63,12 @@ export function App() {
   return (
     <div className={`app shell-${profile?.shell ?? 'none'}`}>
       <header className="topbar">
+        <a className="skip" href="#main">Asosiy qismga oʻtish</a>
         <span className="logo">TezType</span>
         {profile && !inBattle && (
-          <nav>
+          <nav aria-label="Asosiy menyu">
             {NAV.map((n) => (
-              <button type="button" key={n.screen} className={screen === n.screen ? 'active' : ''} onClick={() => navigate(n.screen)}>
+              <button type="button" key={n.screen} className={screen === n.screen ? 'active' : ''} aria-current={screen === n.screen ? 'page' : undefined} onClick={() => navigate(n.screen)}>
                 {n.label}
               </button>
             ))}
@@ -74,16 +76,20 @@ export function App() {
         )}
         {profile && (
           <span className="who">
-            {profile.nickname} · {SHELLS[profile.shell].ages} <span className={`dot dot--${online}`} title={online === 'online' ? 'Serverga ulangan' : 'Oflayn'} />
+            {profile.nickname} · {SHELLS[profile.shell].ages} <span className={`dot dot--${online}`} role="img" aria-label={online === 'online' ? 'Serverga ulangan' : 'Oflayn'} title={online === 'online' ? 'Serverga ulangan' : 'Oflayn'} />
           </span>
         )}
       </header>
-      <main>
+      <main id="main">
         <Current screen={shown} />
       </main>
+      <BreakOverlay />
       {toast && (
-        <div className="toast" role="status" onClick={() => showToast(null)}>
+        <div className="toast" role="status" aria-live="polite">
           {toast}
+          <button type="button" className="toast-close" aria-label="Yopish" onClick={() => showToast(null)}>
+            ×
+          </button>
         </div>
       )}
     </div>

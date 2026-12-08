@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BattleBoard } from '../components/BattleBoard';
 import { Keyboard } from '../components/Keyboard';
 import { getCurrentTarget, type BattleState } from '@teztype/core';
+import { shouldRecordKey } from '../controller/keys';
 import { battleClock } from '../controller/online';
 import { useApp } from '../store';
 
@@ -42,12 +43,12 @@ export function Battle() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Tab') {
         e.preventDefault();
-        if (e.isTrusted) battleSwitchMode(e.timeStamp);
+        if (shouldRecordKey(e)) battleSwitchMode(e.timeStamp);
         return;
       }
       if (e.ctrlKey || e.metaKey || e.altKey || [...e.key].length !== 1) return;
       e.preventDefault();
-      if (!e.isTrusted) return; // sintetik hodisalar yozilmaydi
+      if (!shouldRecordKey(e)) return; // sintetik va bosib turilgan (auto-repeat) tugmalar yozilmaydi
       battleKey(e.key, e.timeStamp);
     };
     const onPaste = (e: Event) => {

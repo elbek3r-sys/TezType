@@ -206,3 +206,26 @@ describe('store: server oqimi (soxta WebSocket va REST)', () => {
     expect(s.getState().toast).toBe('Login yoki parol notoʻgʻri.');
   });
 });
+
+describe('store: tanaffus eslatmasi (FX-10)', () => {
+  it('tanaffus paytida yangi dars/jang boshlanmaydi; faqat bolalar qobig‘ida hisoblanadi', () => {
+    const c = clock();
+    const s = createAppStore({ storage: memoryStore(), ...c });
+    s.getState().createProfile('kids');
+    s.getState().startLesson(1);
+    expect(s.getState().playSession.startedAt).toBe(c.now());
+    s.getState().exitLesson();
+    s.setState({ playSession: { startedAt: null, lastActiveAt: null, breakUntil: c.now() + 60_000 } });
+    s.getState().startLesson(1);
+    expect(s.getState().screen).toBe('lessons');
+    expect(s.getState().toast).toMatch(/Tanaffus: 60 soniya/);
+    c.advance(60_000);
+    s.getState().startLesson(1);
+    expect(s.getState().screen).toBe('lesson');
+
+    const t = createAppStore({ storage: memoryStore(), ...c });
+    t.getState().createProfile('teen', 'Chaqmoq');
+    t.getState().startLesson(1);
+    expect(t.getState().playSession.startedAt).toBeNull();
+  });
+});

@@ -20,7 +20,7 @@ TezType veb-ilovasi (React 19 + TypeScript + Vite 8 + Zustand 5). Noldan yozilga
 cd apps/web
 npm install
 npm test          # vitest: 44 test (controller, store, zanjir, jsdom UI)
-npm run build     # tsc (strict, noUnusedLocals, noUnusedParameters) + vite build → dist/
+npm run build     # tsc (strict, noUnusedLocals, noUnusedParameters) + vite build → dist/ (sourcemap "hidden": *.map serverga yuklanmasin)
 npm run dev       # http://localhost:5173
 ```
 

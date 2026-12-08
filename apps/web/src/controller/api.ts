@@ -32,6 +32,27 @@ export interface RoomInfo {
   members?: { userId: string; nickname: string; online: boolean; role?: string }[];
 }
 
+/**
+ * Server manzilini tekshiradi: faqat http(s), localhost dan tashqarida faqat https —
+ * parol va token shifrlanmagan kanal yoki begona sxema orqali ketmasin.
+ * Xato bo‘lsa o‘zbekcha matn, to‘g‘ri bo‘lsa `null`.
+ */
+export function apiUrlProblem(raw: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(raw);
+  } catch {
+    return 'Server manzili notoʻgʻri (masalan, https://teztype.uz).';
+  }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return 'Server manzili http(s) bilan boshlanishi kerak.';
+  if (u.username || u.password) return 'Server manzilida login/parol boʻlmasligi kerak.';
+  // RFC 6761 zahira nomlari (localhost, *.localhost, *.test) hech qachon ochiq internetda bo‘lmaydi.
+  const h = u.hostname;
+  const local = h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.test') || h === '127.0.0.1' || h === '[::1]';
+  if (u.protocol === 'http:' && !local) return 'Xavfsizlik uchun faqat https:// manzil qabul qilinadi.';
+  return null;
+}
+
 export function wsUrl(apiUrl: string): string {
   return `${apiUrl.replace(/\/+$/, '').replace(/^http/, 'ws')}/ws`;
 }
@@ -103,6 +124,7 @@ export class ApiClient {
 /** Server xato kodlari uchun o‘zbekcha UI matni. */
 export const ERROR_TEXT: Record<string, string> = {
   kids_public_locked: 'Ommaviy arena ota-ona ruxsati bilan ochiladi.',
+  arena_closed: 'Ommaviy arena vaqtincha yopiq. Bot Arena yoki Tanishlar Arenasida oʻynang.',
   kids_room_locked: 'Bu xonaga kira olmaysiz: bolalar faqat bolalar yoki oʻz ota-onasi bor xonaga kiradi.',
   kids_room_adults_locked: 'Bu xonada bolalar bor — kattalar kira olmaydi.',
   text_not_allowed: 'Matn moderatsiyadan oʻtmadi.',
@@ -113,5 +135,6 @@ export const ERROR_TEXT: Record<string, string> = {
   already_queued: 'Siz allaqachon navbatdasiz.',
   bot_level_not_allowed: 'Bu bot darajasi siz uchun ochiq emas.',
   parent_approval_pending: 'Ota-onangiz hali tasdiqlamagan.',
+  kids_registration_closed: 'Bolalar uchun onlayn roʻyxatdan oʻtish hozircha yopiq. Darslar va Bot Arena hisobsiz ishlaydi; hisobni ota-onangiz yoki oʻqituvchingiz ochishi mumkin.',
   network: 'Server bilan aloqa yoʻq.',
 };

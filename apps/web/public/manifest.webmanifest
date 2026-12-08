@@ -1,0 +1,11 @@
+{
+  "name": "TezType — oʻzbekcha tez yozish",
+  "short_name": "TezType",
+  "description": "Oʻzbek lotin alifbosida tez va xatosiz yozishni oʻrgatuvchi darslar va soʻz jangi arenasi.",
+  "lang": "uz",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#111827",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

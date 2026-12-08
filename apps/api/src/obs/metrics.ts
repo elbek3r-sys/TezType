@@ -40,6 +40,7 @@ export function createMetrics(opts: { defaultMetrics?: boolean } = {}) {
     reconnects: new Counter({ name: 'teztype_battle_reconnects_total', help: '15 s ichida qayta ulanishlar', labelNames: ['arena'] as const, ...r }),
     battlesAdopted: new Counter({ name: 'teztype_battles_adopted_total', help: 'Boshqa instans snapshotidan olingan janglar', labelNames: ['via'] as const, ...r }),
     battlesRecovered: new Counter({ name: 'teztype_battles_recovered_total', help: 'Tiklab bo‘lmagan (snapshotsiz) janglar bekor qilindi', ...r }),
+    redisErrors: new Counter({ name: 'teztype_redis_errors_total', help: 'ioredis mijoz xatolari (ulanish uzilishi va h.k.)', labelNames: ['client'] as const, ...r }),
     inputRejected: new Counter({ name: 'teztype_input_rejected_total', help: 'Rad etilgan jang kirishlari', labelNames: ['reason'] as const, ...r }),
     // ── Matchmaking ──
     queueSize: new Gauge({ name: 'teztype_mm_queue_size', help: 'Navbatdagi o‘yinchilar (lider instans)', labelNames: ['pool'] as const, ...r }),

@@ -6,6 +6,7 @@ import type { ResultService } from './battle/results.js';
 import type { Clock } from './clock.js';
 import type { AppConfig } from './config.js';
 import type { Db } from './db/pool.js';
+import type { FeatureFlags } from './flags.js';
 import type { MatchmakingService } from './matchmaking/service.js';
 import type { Metrics } from './obs/metrics.js';
 import type { Bus } from './redis/bus.js';
@@ -29,4 +30,5 @@ export interface AppContext {
   results: ResultService;
   mm: MatchmakingService;
   metrics: Metrics;
+  flags: FeatureFlags;
 }
