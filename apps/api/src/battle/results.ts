@@ -203,7 +203,16 @@ export class ResultService {
           `INSERT INTO anticheat_flags (user_id, match_id, reasons, score, features) VALUES ($1,$2,$3,$4,$5)`,
           [s.userId, spec.matchId, v.reasons, v.score, JSON.stringify(v.features)],
         );
-        await c.query(`UPDATE users SET flagged = true, flagged_at = now() WHERE id = $1`, [s.userId]);
+        // AC-F4 (bolalar) va AC-F6 (reytingsiz janglar): yumshoq flag — 72 soat faqat Ommaviy arena yopiq,
+        // `users.flagged` qo'yilmaydi. Qolgan holatlarda — oldingidek qattiq flag.
+        if (s.ageGroup === 'kids' || !spec.rated) {
+          await c.query(
+            `UPDATE users SET review_until = GREATEST(coalesce(review_until, now()), now() + interval '72 hours') WHERE id = $1`,
+            [s.userId],
+          );
+        } else {
+          await c.query(`UPDATE users SET flagged = true, flagged_at = now() WHERE id = $1`, [s.userId]);
+        }
         for (const reason of v.reasons) ctx.metrics.anticheatFlags.inc({ reason });
         ctx.log.warn({ evt: 'anticheat.flag', userId: s.userId, matchId: spec.matchId, reasons: v.reasons, score: v.score, features: v.features }, 'anti-cheat flag');
       }

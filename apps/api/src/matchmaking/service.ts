@@ -12,7 +12,7 @@ import { BOT_LEVELS, allowedBotLevels, createBotPlayer, type BotLevel } from '@t
 import { enqueue, leagueOf, mbOf, recommendBotLevel, tickQueue, type QueueEntry, type QueueState } from '@teztype/matchmaking';
 import type { ErrorCode } from '@teztype/protocol';
 import type { AppContext } from '../context.js';
-import { battleWordsFor, getSkillRecord, getUser, isRestricted, seasonOf, type UserRow } from '../domain/repo.js';
+import { battleWordsFor, getSkillRecord, getUser, isRestricted, isUnderReview, seasonOf, type UserRow } from '../domain/repo.js';
 import type { BattleSide } from '../battle/host.js';
 
 const LEADER_TTL_MS = 3000;
@@ -94,7 +94,7 @@ export class MatchmakingService {
     const record = await getSkillRecord(ctx.db, userId, seasonOf(ctx.clock.now()));
     const r = enqueue(
       { entries: [] },
-      { record, profile: { ageGroup: user.age_group, parentalConsent: user.public_arena_allowed, flagged: user.flagged }, scope: { kind: 'public' }, nowMs: ctx.clock.now() },
+      { record, profile: { ageGroup: user.age_group, parentalConsent: user.public_arena_allowed, flagged: user.flagged || isUnderReview(user, ctx.clock.now()) }, scope: { kind: 'public' }, nowMs: ctx.clock.now() },
     );
     if (r.status === 'bot_only') {
       ctx.metrics.botFallback.inc({ reason: r.offer.reason });

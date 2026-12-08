@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Keyboard } from '../components/Keyboard';
 import { drillResult, progress } from '../controller/drill';
+import { shouldRecordKey } from '../controller/keys';
 import { useApp } from '../store';
 
 export function Lesson() {
@@ -19,7 +20,7 @@ export function Lesson() {
       if (e.key === 'Escape') return exitLesson();
       if ([...e.key].length !== 1) return;
       e.preventDefault();
-      if (!e.isTrusted) return;
+      if (!shouldRecordKey(e)) return;
       lessonKey(e.key, e.timeStamp);
     };
     const onPaste = (e: Event) => {
