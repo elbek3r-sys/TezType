@@ -49,8 +49,11 @@ export type HostInput =
   | { kind: 'conn'; userId: string; connected: boolean; recvWall: number }
   | { kind: 'pong'; userId: string; nonce: string; recvWall: number };
 
+/** Redis jang snapshoti formati. O‘zgarsa oshiriladi: eski/yangi instans boshqa versiyani olmaydi (FX-07). */
+export const SNAPSHOT_VERSION = 1;
+
 export interface HostSnapshot {
-  v: 1;
+  v: typeof SNAPSHOT_VERSION;
   spec: MatchSpec;
   phase: BattleHost['phase'];
   state: BattleState | null;
@@ -135,7 +138,7 @@ export class BattleHost {
 
   snapshot(): HostSnapshot {
     return {
-      v: 1,
+      v: SNAPSHOT_VERSION,
       spec: this.spec,
       phase: this.phase,
       state: this.state,
