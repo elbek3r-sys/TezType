@@ -205,7 +205,8 @@ export class ResultService {
         );
         // AC-F4 (bolalar) va AC-F6 (reytingsiz janglar): yumshoq flag — 72 soat faqat Ommaviy arena yopiq,
         // `users.flagged` qo'yilmaydi. Qolgan holatlarda — oldingidek qattiq flag.
-        if (s.ageGroup === 'kids' || !spec.rated) {
+        // FX-11: `anticheat_hard_flag` o‘chirilsa (ommaviy noto‘g‘ri flag hodisasi) — hamma uchun faqat yumshoq.
+        if (s.ageGroup === 'kids' || !spec.rated || !ctx.flags.get('anticheat_hard_flag')) {
           await c.query(
             `UPDATE users SET review_until = GREATEST(coalesce(review_until, now()), now() + interval '72 hours') WHERE id = $1`,
             [s.userId],

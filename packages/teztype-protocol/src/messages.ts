@@ -115,6 +115,8 @@ export type ErrorCode =
   | 'hello_timeout'
   | 'rate_limited'
   | 'kids_public_locked'
+  /** FX-11: ommaviy arena feature flag bilan yopilgan. */
+  | 'arena_closed'
   | 'account_restricted'
   | 'account_flagged'
   | 'daily_limit_reached'

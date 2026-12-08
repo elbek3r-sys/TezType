@@ -74,8 +74,9 @@ export class MatchmakingService {
    */
   publicArenaBlock(user: UserRow): ErrorCode | null {
     if (user.status !== 'active') return 'unauthorized';
+    if (!this.ctx.flags.get('arena_public')) return 'arena_closed';
     if (isRestricted(user, this.ctx.clock.now())) return 'account_restricted';
-    if (user.age_group === 'kids' && !user.public_arena_allowed) return 'kids_public_locked';
+    if (user.age_group === 'kids' && (!user.public_arena_allowed || !this.ctx.flags.get('arena_public_kids'))) return 'kids_public_locked';
     return null;
   }
 
@@ -85,8 +86,10 @@ export class MatchmakingService {
     const user = await getUser(ctx.db, userId);
     if (!user) throw new GateError('unauthorized', 'Foydalanuvchi topilmadi.');
     await this.assertCanPlay(user);
+    // FX-11: ommaviy arena flag bilan yopilishi mumkin (rollback / hodisa).
+    if (!ctx.flags.get('arena_public')) throw new GateError('arena_closed', 'Ommaviy Arena vaqtincha yopiq. Bot Arena yoki Tanishlar Arenasida oʻynang.');
     if (isRestricted(user, ctx.clock.now())) throw new GateError('account_restricted', 'Hisobingiz vaqtincha cheklangan (shikoyatlar koʻrib chiqilmoqda).');
-    if (user.age_group === 'kids' && !user.public_arena_allowed) {
+    if (user.age_group === 'kids' && (!user.public_arena_allowed || !ctx.flags.get('arena_public_kids'))) {
       ctx.metrics.kidsGate.inc({ code: 'kids_public_locked' });
       ctx.log.info({ evt: 'kids.public_denied', userId, via: 'ws' }, 'kids public arena denied');
       throw new GateError('kids_public_locked', 'Ommaviy Arena 6–12 yosh uchun faqat ota-ona ruxsati bilan ochiladi. Bot Arena yoki Tanishlar Arenasida oʻynang.');
@@ -163,7 +166,7 @@ export class MatchmakingService {
             continue;
           }
           const sides = await Promise.all([this.humanSide(ea.playerId, ea), this.humanSide(eb.playerId, eb)]);
-          await ctx.battles.createMatch({ arena: 'public', sides: sides as [BattleSide, BattleSide], rated: true, poolKey: m.poolKey });
+          await ctx.battles.createMatch({ arena: 'public', sides: sides as [BattleSide, BattleSide], rated: ctx.flags.get('rated'), poolKey: m.poolKey });
           made++;
           const pool = poolKind(m.poolKey);
           ctx.metrics.matchesMade.inc({ pool });

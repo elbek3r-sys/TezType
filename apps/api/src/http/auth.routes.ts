@@ -78,7 +78,7 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext): void {
     if (b.ageGroup !== 'pro' && b.role !== 'student') throw new HttpError(400, 'bad_role', 'Oʻqituvchi va ota-ona hisoblari faqat kattalar uchun.');
     if (b.role !== 'student' && !b.email) throw new HttpError(400, 'email_required', 'Oʻqituvchi/ota-ona uchun email kerak.');
     if (b.ageGroup === 'kids') {
-      if (!ctx.cfg.registrationKidsEnabled) {
+      if (!ctx.flags.get('registration_kids')) {
         throw new HttpError(
           403,
           'kids_registration_closed',
