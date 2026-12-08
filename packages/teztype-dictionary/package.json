@@ -1,0 +1,38 @@
+{
+  "name": "@teztype/dictionary",
+  "version": "0.1.0",
+  "description": "TezType o‘zbek lotin lug‘ati: normalizatsiya, tugma sanash, jon so‘zlari tekshiruvi, moderatsiya filtri, mashq va to‘plam generatorlari (sof TypeScript, UI/serverdan mustaqil).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    }
+  },
+  "bin": {
+    "teztype-dict-import": "./dist/cli/import.js"
+  },
+  "files": ["dist", "src", "data", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "import": "tsx src/cli/import.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}

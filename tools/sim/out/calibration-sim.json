@@ -1,0 +1,164 @@
+{
+  "generatedAt": "2026-12-07T20:34:51.388Z",
+  "synthetic": true,
+  "N": 4000,
+  "tolerances": {
+    "wpmRel": 0.07,
+    "errPp": 2,
+    "dig": 0.05
+  },
+  "sigmaBattle": 0.08,
+  "digraphShare": 0.35,
+  "results": {
+    "sigmaWord=0.2": {
+      "byBattle": {
+        "1": {
+          "wpm": 0.543,
+          "err": 0.309,
+          "dig": 0.356,
+          "all": 0.063,
+          "meanWords": 29
+        },
+        "3": {
+          "wpm": 0.802,
+          "err": 0.506,
+          "dig": 0.542,
+          "all": 0.231,
+          "meanWords": 87
+        },
+        "5": {
+          "wpm": 0.903,
+          "err": 0.616,
+          "dig": 0.666,
+          "all": 0.385,
+          "meanWords": 145
+        },
+        "8": {
+          "wpm": 0.961,
+          "err": 0.701,
+          "dig": 0.767,
+          "all": 0.523,
+          "meanWords": 232
+        },
+        "12": {
+          "wpm": 0.989,
+          "err": 0.797,
+          "dig": 0.839,
+          "all": 0.668,
+          "meanWords": 347
+        },
+        "20": {
+          "wpm": 0.999,
+          "err": 0.887,
+          "dig": 0.922,
+          "all": 0.821,
+          "meanWords": 579
+        }
+      },
+      "slowTypistsUnder20WpmAll5": 0.199
+    },
+    "sigmaWord=0.3": {
+      "byBattle": {
+        "1": {
+          "wpm": 0.489,
+          "err": 0.299,
+          "dig": 0.234,
+          "all": 0.031,
+          "meanWords": 29
+        },
+        "3": {
+          "wpm": 0.754,
+          "err": 0.497,
+          "dig": 0.407,
+          "all": 0.163,
+          "meanWords": 88
+        },
+        "5": {
+          "wpm": 0.85,
+          "err": 0.606,
+          "dig": 0.495,
+          "all": 0.265,
+          "meanWords": 147
+        },
+        "8": {
+          "wpm": 0.938,
+          "err": 0.709,
+          "dig": 0.588,
+          "all": 0.403,
+          "meanWords": 235
+        },
+        "12": {
+          "wpm": 0.974,
+          "err": 0.799,
+          "dig": 0.677,
+          "all": 0.536,
+          "meanWords": 352
+        },
+        "20": {
+          "wpm": 0.995,
+          "err": 0.878,
+          "dig": 0.804,
+          "all": 0.708,
+          "meanWords": 587
+        }
+      },
+      "slowTypistsUnder20WpmAll5": 0.104
+    },
+    "sigmaWord=0.4": {
+      "byBattle": {
+        "1": {
+          "wpm": 0.454,
+          "err": 0.298,
+          "dig": 0.175,
+          "all": 0.027,
+          "meanWords": 29
+        },
+        "3": {
+          "wpm": 0.69,
+          "err": 0.496,
+          "dig": 0.3,
+          "all": 0.11,
+          "meanWords": 88
+        },
+        "5": {
+          "wpm": 0.794,
+          "err": 0.609,
+          "dig": 0.383,
+          "all": 0.2,
+          "meanWords": 146
+        },
+        "8": {
+          "wpm": 0.891,
+          "err": 0.706,
+          "dig": 0.468,
+          "all": 0.309,
+          "meanWords": 234
+        },
+        "12": {
+          "wpm": 0.949,
+          "err": 0.785,
+          "dig": 0.559,
+          "all": 0.426,
+          "meanWords": 351
+        },
+        "20": {
+          "wpm": 0.988,
+          "err": 0.886,
+          "dig": 0.674,
+          "all": 0.598,
+          "meanWords": 585
+        }
+      },
+      "slowTypistsUnder20WpmAll5": 0.079
+    },
+    "words60_wpm15": {
+      "wpmWithin7pct": 0.807,
+      "errWithin2pp": 0.449
+    },
+    "updatesToTrackJump_EMA0.5_cap30": {
+      "x1.3": 2.402,
+      "x1.6": 3.241,
+      "x2": 4.076
+    }
+  }
+}

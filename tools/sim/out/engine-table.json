@@ -1,0 +1,420 @@
+{
+  "generatedAt": "2026-12-07T20:30:33.166Z",
+  "battlesPerPair": 80,
+  "synthetic": true,
+  "pairs": [
+    {
+      "a": 1,
+      "b": 1,
+      "wpmRatio": 1,
+      "n": 80,
+      "winA": 40,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 1.225,
+      "meanDurationS": 93.7672125,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "1": 31,
+        "2": 8,
+        "3": 1,
+        "-1": 32,
+        "-2": 8
+      }
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "wpmRatio": 0.6,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 2.525,
+      "meanDurationS": 61.88593749999999,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-3": 38,
+        "-2": 37,
+        "-4": 3,
+        "-1": 2
+      }
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "wpmRatio": 0.375,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 6,
+      "meanMargin": 3.8875,
+      "meanDurationS": 40.93673750000001,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-5": 6,
+        "-3": 13,
+        "-4": 60,
+        "-2": 1
+      }
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "wpmRatio": 0.25,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 38,
+      "meanMargin": 4.4625,
+      "meanDurationS": 26.437762500000012,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-4": 41,
+        "-5": 38,
+        "-3": 1
+      }
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "wpmRatio": 0.17647058823529413,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 68,
+      "meanMargin": 4.85,
+      "meanDurationS": 16.007137500000006,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-5": 68,
+        "-4": 12
+      }
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "wpmRatio": 0.13636363636363635,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 76,
+      "meanMargin": 4.95,
+      "meanDurationS": 12.343137500000001,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-5": 76,
+        "-4": 4
+      }
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "wpmRatio": 1,
+      "n": 80,
+      "winA": 37,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 1.2,
+      "meanDurationS": 60.8145875,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "1": 26,
+        "2": 10,
+        "3": 1,
+        "-1": 40,
+        "-3": 1,
+        "-2": 2
+      }
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "wpmRatio": 0.625,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 2.35,
+      "meanDurationS": 43.58496250000002,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-1": 11,
+        "-3": 33,
+        "-2": 33,
+        "-4": 3
+      }
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "wpmRatio": 0.4166666666666667,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 3,
+      "meanMargin": 3.725,
+      "meanDurationS": 28.652837499999997,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-4": 53,
+        "-3": 23,
+        "-5": 3,
+        "-2": 1
+      }
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "wpmRatio": 0.29411764705882354,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 7,
+      "meanMargin": 4.05,
+      "meanDurationS": 16.169725000000007,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-4": 70,
+        "-3": 3,
+        "-5": 7
+      }
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "wpmRatio": 0.22727272727272727,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 43,
+      "meanMargin": 4.5375,
+      "meanDurationS": 12.273725000000002,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-4": 37,
+        "-5": 43
+      }
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "wpmRatio": 1,
+      "n": 80,
+      "winA": 40,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 1.4625,
+      "meanDurationS": 44.760837499999994,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "1": 23,
+        "2": 14,
+        "3": 3,
+        "-1": 23,
+        "-2": 17
+      }
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "wpmRatio": 0.6666666666666666,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 2.3625,
+      "meanDurationS": 32.808499999999995,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-1": 8,
+        "-2": 42,
+        "-3": 23,
+        "-4": 7
+      }
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "wpmRatio": 0.47058823529411764,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 1,
+      "meanMargin": 3.625,
+      "meanDurationS": 15.851724999999993,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-4": 48,
+        "-3": 31,
+        "-5": 1
+      }
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "wpmRatio": 0.36363636363636365,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 4,
+      "meanMargin": 3.95,
+      "meanDurationS": 12.298637499999998,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-3": 8,
+        "-4": 68,
+        "-5": 4
+      }
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "wpmRatio": 1,
+      "n": 80,
+      "winA": 35,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 1.4625,
+      "meanDurationS": 32.700874999999996,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "1": 21,
+        "2": 12,
+        "3": 2,
+        "-1": 28,
+        "-2": 13,
+        "-3": 4
+      }
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "wpmRatio": 0.7058823529411765,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 3.0875,
+      "meanDurationS": 16.333149999999996,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-2": 9,
+        "-3": 55,
+        "-4": 16
+      }
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "wpmRatio": 0.5454545454545454,
+      "n": 80,
+      "winA": 0,
+      "draws": 0,
+      "poor": 1,
+      "meanMargin": 3.65,
+      "meanDurationS": 12.272525000000003,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "-4": 52,
+        "-3": 25,
+        "-2": 2,
+        "-5": 1
+      }
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "wpmRatio": 1,
+      "n": 80,
+      "winA": 34,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 1.0625,
+      "meanDurationS": 15.399862500000001,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "1": 32,
+        "2": 2,
+        "-1": 43,
+        "-2": 3
+      }
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "wpmRatio": 0.7727272727272727,
+      "n": 80,
+      "winA": 1,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 1.4875,
+      "meanDurationS": 12.217237500000005,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "1": 1,
+        "-1": 40,
+        "-2": 39
+      }
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "wpmRatio": 1,
+      "n": 80,
+      "winA": 43,
+      "draws": 0,
+      "poor": 0,
+      "meanMargin": 1.0125,
+      "meanDurationS": 11.644762499999997,
+      "reasons": {
+        "all_words_lost": 80
+      },
+      "marginHist": {
+        "1": 42,
+        "2": 1,
+        "-1": 37
+      }
+    }
+  ]
+}

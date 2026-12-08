@@ -1,0 +1,26 @@
+{
+  "name": "@teztype/bot-ai",
+  "version": "0.1.0",
+  "description": "TezType jang arenasi uchun 6 darajali odamsimon Bot AI: tashqi vaqt bilan ishlaydi, haqiqiy @teztype/core kirishlarini yuboradi, seed bilan deterministik.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "src", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": { "@teztype/core": "^0.1.0", "@teztype/dictionary": "*" },
+  "devDependencies": {
+    "@teztype/core": "file:../teztype-core",
+    "@teztype/dictionary": "file:../teztype-dictionary",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}

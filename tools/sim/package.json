@@ -1,0 +1,26 @@
+{
+  "name": "@teztype/sim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "v1.0 audit simulyatsiyalari: bot-vs-bot (yadro), reyting/navbat populyatsiyasi, kalibratsiya qoidalari.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "engine": "tsx src/engine-table.ts",
+    "rating": "tsx src/rating-sim.ts",
+    "calibration": "tsx src/calibration-sim.ts",
+    "all": "tsx src/engine-table.ts && tsx src/rating-sim.ts && tsx src/calibration-sim.ts"
+  },
+  "dependencies": {
+    "@teztype/bot-ai": "*",
+    "@teztype/core": "*",
+    "@teztype/dictionary": "*",
+    "@teztype/matchmaking": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.0"
+  },
+  "license": "UNLICENSED"
+}

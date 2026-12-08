@@ -1,0 +1,26 @@
+{
+  "name": "teztype",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/teztype-core",
+    "packages/teztype-dictionary",
+    "packages/teztype-matchmaking",
+    "packages/teztype-bot-ai",
+    "packages/teztype-protocol",
+    "apps/api",
+    "apps/web",
+    "tools/sim"
+  ],
+  "scripts": {
+    "build": "npm run build -w @teztype/core -w @teztype/dictionary -w @teztype/matchmaking && npm run build -w @teztype/bot-ai -w @teztype/protocol && npm run build -w @teztype/api && npm run build -w @teztype/web",
+    "test": "npm test --workspaces --if-present",
+    "test:api": "npm test -w @teztype/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:web": "npm test -w @teztype/web",
+    "dev:web": "npm run dev -w @teztype/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
